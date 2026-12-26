@@ -653,9 +653,19 @@ h2 {
   height: 40px;
   border-radius: 10px;
   background: #f2f2f2;
-  display: grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
   margin: 0;
+}
+
+.benefit-icon .benefit-fa,
+.benefit-icon .svg-inline--fa {
+  display: block;
+  width: auto;
+  height: 18px;
+  overflow: visible;
 }
 
 .examples-section {
@@ -817,6 +827,15 @@ legend {
 
 .chip:focus-within {
   box-shadow: 0 0 0 2px #fff, 0 0 0 4px #111;
+}
+
+.chip .chip-fa,
+.chip .svg-inline--fa {
+  display: block;
+  width: auto;
+  height: 14px;
+  overflow: visible;
+  flex: 0 0 auto;
 }
 
 .fields {
