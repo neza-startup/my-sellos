@@ -71,7 +71,6 @@ export default function PhoneMockup() {
               <p className="iphone-hello">Hola, Ana</p>
               <p className="iphone-title">Tu tarjeta</p>
               <div className="iphone-pass">
-                <div className="iphone-pass-sheen" aria-hidden="true" />
                 <div className="iphone-pass-top">
                   <p className="iphone-pass-name">Café Luna</p>
                   <span className="iphone-pass-count">7 / 10</span>
