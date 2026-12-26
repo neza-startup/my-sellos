@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import BrandLockup from './BrandLockup.jsx'
 import Footer from './Footer.jsx'
 import { BenefitIcon, GoldStar, Icon } from './icons.jsx'
+import PhoneMockup from './PhoneMockup.jsx'
 import PresaleForm, { WHATSAPP_URL } from './PresaleForm.jsx'
 
 const NAV = [
@@ -121,20 +122,6 @@ function Header() {
   )
 }
 
-function Phone() {
-  return (
-    <div className="phone-wrap">
-      <img
-        className="hero-phone"
-        src="/mysellos/hero-phone.svg"
-        width="340"
-        height="640"
-        alt="Tarjeta de lealtad digital de Café Luna en un celular"
-      />
-    </div>
-  )
-}
-
 function App() {
   return (
     <>
@@ -160,7 +147,7 @@ function App() {
               </div>
               <p className="fine">Sin app que descargar • Compatible con Apple Wallet y Google Wallet • Precio regular $229 MXN/mes</p>
             </div>
-            <Phone />
+            <PhoneMockup />
           </div>
         </section>
 
