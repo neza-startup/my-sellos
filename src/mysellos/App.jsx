@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
+import BrandLockup from './BrandLockup.jsx'
+import Footer from './Footer.jsx'
 import { GoldStar, Icon } from './icons.jsx'
 import PresaleForm, { WHATSAPP_URL } from './PresaleForm.jsx'
 
@@ -90,14 +92,9 @@ function Header() {
   const close = () => setOpen(false)
 
   return (
-    <header className="header" id="inicio">
-      <div className="wrap header-inner">
-        <a className="brand brand-lockup" href="#inicio">
-          <img className="brand-star" src="/mysellos/figma/nav-star.svg" alt="" width="34" height="35" />
-          <span className="brand-neza">Neza</span>
-          <span className="brand-rule" aria-hidden="true" />
-          <span className="brand-product"><span className="brand-my">my</span>Sellos</span>
-        </a>
+    <header className="header" id="top">
+      <div className="header-inner">
+        <BrandLockup />
         <div className="header-actions">
           <nav className={open ? 'nav open' : 'nav'} id="site-menu" aria-label="Secciones">
             {NAV.map((item, index) => (
@@ -237,23 +234,7 @@ function App() {
           </div>
         </section>
       </main>
-      <footer className="footer">
-        <div className="wrap footer-inner">
-          <a className="brand footer-brand" href="https://www.nezastartup.com">
-            <img className="brand-star" src="/mysellos/figma/nav-star.svg" alt="" width="34" height="35" />
-            <span className="brand-neza">Neza</span>
-          </a>
-          <p>
-            Cuernavaca
-            <span aria-hidden="true"> · </span>
-            CDMX
-            <span aria-hidden="true"> · </span>
-            <a href="https://www.nezastartup.com">nezastartup.com</a>
-            <span aria-hidden="true"> · </span>
-            <a href="https://www.instagram.com/neza.startup/">@neza.startup</a>
-          </p>
-        </div>
-      </footer>
+      <Footer />
     </>
   )
 }
