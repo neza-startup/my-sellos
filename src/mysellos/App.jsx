@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import BrandLockup from './BrandLockup.jsx'
 import Footer from './Footer.jsx'
-import { GoldStar, Icon } from './icons.jsx'
+import { BenefitIcon, GoldStar, Icon } from './icons.jsx'
 import PresaleForm, { WHATSAPP_URL } from './PresaleForm.jsx'
 
 const NAV = [
@@ -191,7 +191,7 @@ function App() {
             <ul className="benefits">
               {BENEFITS.map((benefit) => (
                 <li key={benefit.title}>
-                  <span className="benefit-icon"><Icon name={benefit.icon} size={20} /></span>
+                  <span className="benefit-icon"><BenefitIcon name={benefit.icon} /></span>
                   <h3>{benefit.title}</h3>
                   <p>{benefit.body}</p>
                 </li>
