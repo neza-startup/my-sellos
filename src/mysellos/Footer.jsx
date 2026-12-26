@@ -109,7 +109,7 @@ function Footer() {
             </div>
           </div>
           <div className="footer-divider" />
-          <p className="footer-copy">© 2026 Neza Startup. All rights reserved.</p>
+          <p className="footer-copy">© 2026 mySellos by Neza Startup. All rights reserved.</p>
         </div>
       </div>
 
@@ -153,7 +153,7 @@ function Footer() {
           ))}
         </div>
         <div className="footer-divider" />
-        <p className="footer-copy">© 2026 Neza Startup. All rights reserved.</p>
+        <p className="footer-copy">© 2026 mySellos by Neza Startup. All rights reserved.</p>
       </div>
     </footer>
   )
