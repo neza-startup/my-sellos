@@ -4,11 +4,11 @@ import {
   faBell,
   faBellConcierge,
   faBreadSlice,
-  faEye,
   faMugHot,
   faScissors,
   faStore,
   faTag,
+  faUserCheck,
   faUtensils,
   faWandMagicSparkles,
 } from '@fortawesome/free-solid-svg-icons'
@@ -36,7 +36,7 @@ const CHIP_ICONS = {
 const BENEFIT_ICONS = {
   repeat: faArrowsRotate,
   tag: faTag,
-  eye: faEye,
+  userCheck: faUserCheck,
   bell: faBell,
 }
 

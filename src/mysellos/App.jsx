@@ -37,7 +37,7 @@ const BENEFITS = [
     body: 'Colores, logo y premios personalizados para tu negocio.',
   },
   {
-    icon: 'eye',
+    icon: 'userCheck',
     title: 'Ve quién regresa',
     body: 'Panel simple con visitas, sellos y premios canjeados.',
   },
