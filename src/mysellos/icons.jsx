@@ -186,7 +186,7 @@ export function QrMark() {
   const quiet = (x, y) => (x < 8 && y < 8) || (x > 12 && y < 8) || (x < 8 && y > 12)
   for (let y = 0; y < 21; y += 1) {
     for (let x = 0; x < 21; x += 1) {
-      let marked = false
+      let marked
       if (quiet(x, y)) {
         marked = finder(x, y, 0, 0) || finder(x, y, 14, 0) || finder(x, y, 0, 14)
       } else if (y === 6 || x === 6) {

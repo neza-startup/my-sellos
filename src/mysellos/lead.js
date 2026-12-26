@@ -48,7 +48,7 @@ export function normalizePhone(value) {
 
 export function originAllowed(origin) {
   if (!origin) return true
-  let host = ''
+  let host
   try {
     host = new URL(origin).hostname.toLowerCase()
   } catch {
