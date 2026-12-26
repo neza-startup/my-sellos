@@ -495,63 +495,13 @@ svg {
   position: absolute;
   top: 22px;
   left: 230px;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  width: 74px;
-  height: 14px;
-}
-
-.iphone-signal {
-  display: flex;
-  align-items: flex-end;
-  gap: 1.5px;
-  width: 18px;
+  width: 68px;
   height: 12px;
 }
 
-.iphone-signal span {
-  display: block;
-  width: 3.1px;
-  border-radius: 1px;
-  background: #111;
-}
-
-.iphone-signal span:nth-child(1) { height: 4px; }
-.iphone-signal span:nth-child(2) { height: 6.5px; }
-.iphone-signal span:nth-child(3) { height: 9px; }
-.iphone-signal span:nth-child(4) { height: 11.5px; }
-
-.iphone-battery {
-  display: flex;
-  align-items: center;
-  gap: 1px;
-}
-
-.iphone-battery-body {
-  display: block;
-  box-sizing: border-box;
-  width: 22px;
-  height: 11.5px;
-  padding: 1.3px;
-  border: 1px solid rgba(17, 17, 17, 0.4);
-  border-radius: 3.4px;
-}
-
-.iphone-battery-level {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: 2px;
-  background: #111;
-}
-
-.iphone-battery-tip {
-  display: block;
-  width: 1.6px;
-  height: 4px;
-  border-radius: 0.8px;
-  background: rgba(17, 17, 17, 0.4);
+.iphone-status-icons-svg {
+  width: 68px;
+  height: 12px;
 }
 
 .iphone-island {
