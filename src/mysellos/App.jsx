@@ -5,6 +5,7 @@ import Footer from './Footer.jsx'
 import { BenefitIcon, DemoArrowIcon, GoldStar, MenuToggleIcon, NavChevronIcon } from './icons.jsx'
 import PhoneMockup from './PhoneMockup.jsx'
 import PresaleForm, { WHATSAPP_URL } from './PresaleForm.jsx'
+import WhatsAppFloat from './WhatsAppFloat.jsx'
 
 const NAV = [
   { href: '#como-funciona', label: 'Cómo funciona' },
@@ -278,6 +279,7 @@ function App() {
         </section>
       </main>
       <Footer />
+      <WhatsAppFloat />
     </>
   )
 }
