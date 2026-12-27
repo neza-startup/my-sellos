@@ -205,6 +205,10 @@ svg {
   color: #111;
 }
 
+.nav-chevron {
+  display: none;
+}
+
 .header-actions {
   display: flex;
   align-items: center;
@@ -1549,23 +1553,42 @@ legend {
     right: 0;
     z-index: 49;
     background: #ffffff;
-    border-bottom: 1px solid #e7e7e7;
-    box-shadow: 0 12px 24px rgba(17, 17, 17, 0.08);
-    padding: 8px 20px 16px 20px;
+    border-bottom: 1px solid #efeff1;
+    box-shadow: 0 8px 18px rgba(20, 17, 15, 0.06);
+    padding: 6px 20px 10px 20px;
     gap: 0;
   }
 
   .nav.open a {
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    gap: 12px;
     width: 100%;
-    padding: 12px 4px;
+    min-height: 48px;
+    padding: 14px 4px;
     border-radius: 0;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 500;
-    line-height: normal;
-    color: #737373;
+    line-height: 20px;
+    color: #111111;
     text-decoration: none;
+  }
+
+  .nav.open a:not(:last-child) {
+    border-bottom: 1px solid #efeff1;
+  }
+
+  .nav.open a:hover {
+    color: #111111;
+  }
+
+  .nav-chevron {
+    display: block;
+    width: 16px;
+    height: 16px;
+    flex: none;
+    color: #a1a1aa;
   }
 
   .nav-backdrop {

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import BrandLockup from './BrandLockup.jsx'
 import Footer from './Footer.jsx'
-import { BenefitIcon, GoldStar, MenuToggleIcon } from './icons.jsx'
+import { BenefitIcon, GoldStar, MenuToggleIcon, NavChevronIcon } from './icons.jsx'
 import PhoneMockup from './PhoneMockup.jsx'
 import PresaleForm, { WHATSAPP_URL } from './PresaleForm.jsx'
 
@@ -121,6 +121,7 @@ function Header() {
               {NAV.map((item, index) => (
                 <a key={item.href} href={item.href} onClick={close} ref={index === 0 ? firstLinkRef : undefined}>
                   {item.label}
+                  <NavChevronIcon />
                 </a>
               ))}
             </nav>
