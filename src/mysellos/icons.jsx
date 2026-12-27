@@ -1,4 +1,5 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
 import {
   faArrowRight,
   faArrowsRotate,
@@ -62,6 +63,10 @@ export function NavChevronIcon() {
 
 export function DemoArrowIcon({ className = 'btn-nav-demo-arrow' }) {
   return <FontAwesomeIcon icon={faArrowRight} className={className} aria-hidden="true" />
+}
+
+export function WhatsAppIcon() {
+  return <FontAwesomeIcon icon={faWhatsapp} className="wa-float-icon" aria-hidden="true" />
 }
 
 export function NezaStar({ size = 22 }) {
