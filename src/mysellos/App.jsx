@@ -70,15 +70,82 @@ function Stamps({ total, filled }) {
 function Header() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const innerRef = useRef(null)
   const buttonRef = useRef(null)
   const firstLinkRef = useRef(null)
   const wasOpen = useRef(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
+    const onScroll = () => {
+      const y = window.scrollY || document.documentElement.scrollTop
+      setScrolled((prev) => (prev ? y > 12 : y > 24))
+    }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
+    const inner = innerRef.current
+    if (!inner) return undefined
+
+    const measure = () => {
+      if (window.innerWidth < 900) {
+        inner.style.removeProperty('--nav-pill-width')
+        return
+      }
+
+      const clone = inner.cloneNode(true)
+      clone.removeAttribute('id')
+      clone.querySelectorAll('[id]').forEach((node) => node.removeAttribute('id'))
+      clone.setAttribute('aria-hidden', 'true')
+      clone.style.position = 'absolute'
+      clone.style.visibility = 'hidden'
+      clone.style.pointerEvents = 'none'
+      clone.style.left = '-9999px'
+      clone.style.top = '0'
+      clone.style.width = 'max-content'
+      clone.style.maxWidth = 'none'
+      clone.style.height = '58px'
+      clone.style.padding = '8px 10px 8px 22px'
+      clone.style.gap = '32px'
+      clone.style.justifyContent = 'flex-start'
+      clone.style.border = '1px solid rgba(0, 0, 0, 0.08)'
+      clone.style.borderRadius = '999px'
+      clone.style.boxSizing = 'border-box'
+
+      const actions = clone.querySelector('.header-actions')
+      const nav = clone.querySelector('.nav')
+      const menuBtn = clone.querySelector('.menu-btn')
+      if (actions) actions.style.gap = '32px'
+      if (nav) {
+        nav.style.display = 'flex'
+        nav.style.flexDirection = 'row'
+        nav.style.alignItems = 'center'
+        nav.style.gap = '24px'
+        nav.style.position = 'static'
+        nav.style.padding = '0'
+      }
+      if (menuBtn) menuBtn.style.display = 'none'
+
+      document.body.appendChild(clone)
+      const width = Math.ceil(clone.getBoundingClientRect().width)
+      clone.remove()
+      inner.style.setProperty('--nav-pill-width', `${width}px`)
+    }
+
+    let cancelled = false
+    const runMeasure = () => {
+      if (!cancelled) measure()
+    }
+
+    runMeasure()
+    document.fonts?.ready?.then(runMeasure)
+    window.addEventListener('resize', runMeasure)
+    return () => {
+      cancelled = true
+      window.removeEventListener('resize', runMeasure)
+    }
   }, [])
 
   useEffect(() => {
@@ -114,7 +181,7 @@ function Header() {
   return (
     <>
       <header className={scrolled ? 'header is-scrolled' : 'header'} id="top">
-        <div className="header-inner">
+        <div className="header-inner" ref={innerRef}>
           <BrandLockup />
           <div className="header-actions">
             <nav className={open ? 'nav open' : 'nav'} id="site-menu" aria-label="Secciones">
