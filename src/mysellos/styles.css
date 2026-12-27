@@ -1267,10 +1267,6 @@ legend {
   max-width: 36ch;
 }
 
-.cta-section {
-  padding-top: 12px;
-}
-
 .cta {
   background: #000;
   color: #fff;
@@ -2900,7 +2896,7 @@ body.ms-demo-modal-open .wa-float {
 
 @media (max-width: 1079px) {
   .demo-section {
-    padding: 32px 0 4px;
+    padding: 40px 0 48px;
   }
 
   .ms-demo {
