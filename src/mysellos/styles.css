@@ -1468,7 +1468,7 @@ legend {
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding: 0 20px;
+    padding: 0 12px 0 20px;
   }
 
   .brand-lockup {
@@ -1479,7 +1479,7 @@ legend {
   .header-actions {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     flex-shrink: 0;
   }
 
@@ -1546,7 +1546,12 @@ legend {
 
 @media (max-width: 389px) {
   .header-inner {
+    gap: 6px;
     padding: 0 12px;
+  }
+
+  .brand-rule {
+    margin: 0 8px;
   }
 
   .nav.open {
@@ -1559,6 +1564,10 @@ legend {
   .header-inner {
     gap: 4px;
     padding: 0 8px;
+  }
+
+  .header-actions {
+    gap: 6px;
   }
 
   .brand-rule {
@@ -1574,7 +1583,7 @@ legend {
 @media (max-width: 339px) {
   .header-inner {
     gap: 4px;
-    padding: 0 4px;
+    padding: 0 6px 0 4px;
   }
 
   .header-actions {
@@ -1592,6 +1601,16 @@ legend {
 
   .btn-nav {
     padding: 12px 6px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 899px) {
+  .header-actions .menu-btn {
+    order: 1;
+  }
+
+  .header-actions .btn-nav {
+    order: 2;
   }
 }
 

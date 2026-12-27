@@ -114,6 +114,7 @@ function Header() {
               </a>
             ))}
           </nav>
+          <a className="btn btn-primary btn-nav" href="#preventa">Prueba gratis</a>
           <button
             type="button"
             className="menu-btn"
@@ -125,7 +126,6 @@ function Header() {
           >
             <MenuToggleIcon open={open} />
           </button>
-          <a className="btn btn-primary btn-nav" href="#preventa">Prueba gratis</a>
         </div>
       </div>
     </header>
