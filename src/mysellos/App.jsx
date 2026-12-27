@@ -66,6 +66,17 @@ function Stamps({ total, filled }) {
   )
 }
 
+function NavFade() {
+  return (
+    <div className="nav-fade" aria-hidden="true">
+      <span className="nav-fade-layer nav-fade-strong" />
+      <span className="nav-fade-layer nav-fade-medium" />
+      <span className="nav-fade-layer nav-fade-soft" />
+      <span className="nav-fade-layer nav-fade-tint" />
+    </div>
+  )
+}
+
 function Header() {
   const [open, setOpen] = useState(false)
   const buttonRef = useRef(null)
@@ -103,7 +114,7 @@ function Header() {
   const close = () => setOpen(false)
 
   return (
-    <header className="header" id="top">
+    <header className={open ? 'header is-menu-open' : 'header'} id="top">
       <div className="header-inner">
         <BrandLockup />
         <div className="header-actions">
@@ -113,6 +124,7 @@ function Header() {
                 {item.label}
               </a>
             ))}
+            <NavFade />
           </nav>
           <a className="btn btn-primary btn-nav" href="#preventa">Prueba gratis</a>
           <button
@@ -128,6 +140,7 @@ function Header() {
           </button>
         </div>
       </div>
+      <NavFade />
     </header>
   )
 }
