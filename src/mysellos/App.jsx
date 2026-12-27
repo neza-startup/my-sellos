@@ -75,7 +75,10 @@ function Header() {
   const wasOpen = useRef(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
+    const onScroll = () => {
+      const y = window.scrollY || document.documentElement.scrollTop
+      setScrolled((prev) => (prev ? y > 12 : y > 24))
+    }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -113,30 +116,37 @@ function Header() {
 
   return (
     <>
+      <div className={scrolled ? 'nav-blur is-visible' : 'nav-blur'} aria-hidden="true" />
       <header className={scrolled ? 'header is-scrolled' : 'header'} id="top">
-        <div className="header-inner">
-          <BrandLockup />
-          <div className="header-actions">
-            <nav className={open ? 'nav open' : 'nav'} id="site-menu" aria-label="Secciones">
-              {NAV.map((item, index) => (
-                <a key={item.href} href={item.href} onClick={close} ref={index === 0 ? firstLinkRef : undefined}>
-                  {item.label}
-                  <NavChevronIcon />
-                </a>
-              ))}
-            </nav>
-            <a className="btn btn-primary btn-nav" href="#preventa">Prueba gratis</a>
-            <button
-              type="button"
-              className="menu-btn"
-              aria-expanded={open}
-              aria-controls="site-menu"
-              aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
-              onClick={() => setOpen((value) => !value)}
-              ref={buttonRef}
-            >
-              <MenuToggleIcon open={open} />
-            </button>
+        <div className="nav-shell">
+          <div className="nav-pill">
+            <div className="header-inner nav-inner">
+              <BrandLockup />
+              <span className="nav-spacer-left" aria-hidden="true" />
+              <nav className={open ? 'nav open' : 'nav'} id="site-menu" aria-label="Secciones">
+                {NAV.map((item, index) => (
+                  <a key={item.href} href={item.href} onClick={close} ref={index === 0 ? firstLinkRef : undefined}>
+                    {item.label}
+                    <NavChevronIcon />
+                  </a>
+                ))}
+              </nav>
+              <span className="nav-spacer-right" aria-hidden="true" />
+              <div className="header-actions">
+                <a className="btn btn-primary btn-nav" href="#preventa">Prueba gratis</a>
+                <button
+                  type="button"
+                  className="menu-btn"
+                  aria-expanded={open}
+                  aria-controls="site-menu"
+                  aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
+                  onClick={() => setOpen((value) => !value)}
+                  ref={buttonRef}
+                >
+                  <MenuToggleIcon open={open} />
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </header>
