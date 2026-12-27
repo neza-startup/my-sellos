@@ -181,7 +181,7 @@ svg {
   z-index: 40;
   border: 0;
   padding: 0;
-  background: rgba(17, 17, 17, 0.28);
+  background: rgba(20, 17, 15, 0.18);
   cursor: pointer;
   opacity: 0;
   pointer-events: none;
