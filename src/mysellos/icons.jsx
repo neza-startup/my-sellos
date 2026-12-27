@@ -1,5 +1,6 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
+  faArrowRight,
   faArrowsRotate,
   faBars,
   faBell,
@@ -57,6 +58,10 @@ export function MenuToggleIcon({ open }) {
 
 export function NavChevronIcon() {
   return <FontAwesomeIcon icon={faChevronRight} className="nav-chevron" aria-hidden="true" />
+}
+
+export function DemoArrowIcon() {
+  return <FontAwesomeIcon icon={faArrowRight} className="btn-nav-demo-arrow" aria-hidden="true" />
 }
 
 export function NezaStar({ size = 22 }) {
