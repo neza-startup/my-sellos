@@ -2628,7 +2628,7 @@ legend {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  color: #25d366;
+  color: #1faf55;
   font-weight: 500;
 }
 
@@ -2644,20 +2644,20 @@ legend {
   display: block;
   width: 15px;
   height: 15px;
-  color: #25d366;
+  color: #1faf55;
 }
 
 .ms-demo-wa-brand .ms-external-arrow {
   width: 0.82em;
   height: 0.82em;
   margin-left: 0;
-  color: #25d366;
+  color: #1faf55;
 }
 
 .ms-demo-wa:hover .ms-demo-wa-brand,
 .ms-demo-wa:hover .ms-demo-wa-brand svg,
 .ms-demo-wa:hover .ms-demo-wa-brand .ms-external-arrow {
-  color: #25d366;
+  color: #189447;
 }
 
 .ms-demo-cal {
