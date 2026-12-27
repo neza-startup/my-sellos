@@ -68,9 +68,17 @@ function Stamps({ total, filled }) {
 
 function Header() {
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const buttonRef = useRef(null)
   const firstLinkRef = useRef(null)
   const wasOpen = useRef(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   useEffect(() => {
     if (!open) return undefined
@@ -103,7 +111,7 @@ function Header() {
   const close = () => setOpen(false)
 
   return (
-    <header className="header" id="top">
+    <header className={scrolled ? 'header is-scrolled' : 'header'} id="top">
       <div className="header-inner">
         <BrandLockup />
         <div className="header-actions">
