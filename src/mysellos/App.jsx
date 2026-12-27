@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import BrandLockup from './BrandLockup.jsx'
 import Footer from './Footer.jsx'
-import { BenefitIcon, GoldStar, MenuToggleIcon, NavChevronIcon } from './icons.jsx'
+import { BenefitIcon, DemoArrowIcon, GoldStar, MenuToggleIcon, NavChevronIcon } from './icons.jsx'
 import PhoneMockup from './PhoneMockup.jsx'
 import PresaleForm, { WHATSAPP_URL } from './PresaleForm.jsx'
 
@@ -11,6 +11,8 @@ const NAV = [
   { href: '#beneficios', label: 'Beneficios' },
   { href: '#ejemplos', label: 'Ejemplos' },
 ]
+
+const CONTACT_HREF = 'https://www.nezastartup.com/#contact'
 
 const STEPS = [
   {
@@ -133,6 +135,10 @@ function Header() {
               </nav>
               <span className="nav-spacer-right" aria-hidden="true" />
               <div className="header-actions">
+                <a className="btn btn-nav-demo" href={CONTACT_HREF}>
+                  Agendar demo
+                  <DemoArrowIcon />
+                </a>
                 <a className="btn btn-primary btn-nav" href="#preventa">Prueba gratis</a>
                 <button
                   type="button"
