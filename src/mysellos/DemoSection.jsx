@@ -36,7 +36,7 @@ export default function DemoSection() {
   return (
     <div className="ms-demo" ref={rootRef}>
       <div className="ms-demo-copy">
-        <h2>Agenda tu demo personalizada</h2>
+        <h2>Conoce cómo se vería tu tarjeta de lealtad digital</h2>
         <p className="ms-demo-lead">
           Platiquemos de tu negocio y te mostramos en vivo cómo se vería tu tarjeta de lealtad digital en Apple Wallet y Google Wallet.
         </p>
