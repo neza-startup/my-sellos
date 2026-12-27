@@ -278,6 +278,10 @@ function App() {
 
         <PresaleForm />
 
+        <section className="section demo-section" id="demo">
+          <DemoSection />
+        </section>
+
         <section className="section cta-section" aria-labelledby="cierre">
           <div className="wrap">
             <div className="cta">
@@ -286,10 +290,6 @@ function App() {
               <a className="btn btn-light" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>
             </div>
           </div>
-        </section>
-
-        <section className="section demo-section" id="demo">
-          <DemoSection />
         </section>
       </main>
       <Footer />
