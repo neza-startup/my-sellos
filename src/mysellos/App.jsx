@@ -11,6 +11,29 @@ const NAV = [
   { href: '#ejemplos', label: 'Ejemplos' },
 ]
 
+const NAV_MODES = [
+  { id: 'frosted', label: 'Frosted' },
+  { id: 'pill', label: 'Floating Pill' },
+  { id: 'shadow', label: 'White + Shadow' },
+]
+
+function readNavMode() {
+  const value = new URLSearchParams(window.location.search).get('nav')
+  return NAV_MODES.some((mode) => mode.id === value) ? value : 'frosted'
+}
+
+function isPreviewHost() {
+  const host = window.location.hostname
+  if (host === 'localhost' || host === '127.0.0.1') return true
+  return host.endsWith('.vercel.app') && host !== 'my-sellos.vercel.app'
+}
+
+function writeNavMode(mode) {
+  const url = new URL(window.location.href)
+  url.searchParams.set('nav', mode)
+  window.history.replaceState({}, '', url)
+}
+
 const STEPS = [
   {
     title: 'Escanea el QR',
@@ -66,22 +89,20 @@ function Stamps({ total, filled }) {
   )
 }
 
-function NavFade() {
-  return (
-    <div className="nav-fade" aria-hidden="true">
-      <span className="nav-fade-layer nav-fade-strong" />
-      <span className="nav-fade-layer nav-fade-medium" />
-      <span className="nav-fade-layer nav-fade-soft" />
-      <span className="nav-fade-layer nav-fade-tint" />
-    </div>
-  )
-}
-
-function Header() {
+function Header({ mode }) {
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const buttonRef = useRef(null)
   const firstLinkRef = useRef(null)
   const wasOpen = useRef(false)
+
+  useEffect(() => {
+    const threshold = mode === 'frosted' ? 8 : 24
+    const onScroll = () => setScrolled(window.scrollY > threshold)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [mode])
 
   useEffect(() => {
     if (!open) return undefined
@@ -112,9 +133,15 @@ function Header() {
   }, [open])
 
   const close = () => setOpen(false)
+  const headerClass = [
+    'header',
+    `nav-${mode}`,
+    scrolled ? 'is-scrolled' : '',
+    open ? 'is-menu-open' : '',
+  ].filter(Boolean).join(' ')
 
   return (
-    <header className={open ? 'header is-menu-open' : 'header'} id="top">
+    <header className={headerClass} id="top">
       <div className="header-inner">
         <BrandLockup />
         <div className="header-actions">
@@ -124,7 +151,6 @@ function Header() {
                 {item.label}
               </a>
             ))}
-            <NavFade />
           </nav>
           <a className="btn btn-primary btn-nav" href="#preventa">Prueba gratis</a>
           <button
@@ -140,16 +166,48 @@ function Header() {
           </button>
         </div>
       </div>
-      <NavFade />
     </header>
   )
 }
 
+function NavSwitcher({ mode, onChange }) {
+  if (!isPreviewHost()) return null
+
+  return (
+    <div className="nav-switcher" role="group" aria-label="Navbar preview">
+      {NAV_MODES.map((item) => (
+        <button
+          key={item.id}
+          type="button"
+          aria-pressed={mode === item.id}
+          onClick={() => onChange(item.id)}
+        >
+          {item.label}
+        </button>
+      ))}
+    </div>
+  )
+}
+
 function App() {
+  const [navMode, setNavMode] = useState(readNavMode)
+
+  useEffect(() => {
+    const onPop = () => setNavMode(readNavMode())
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [])
+
+  const changeNavMode = (mode) => {
+    writeNavMode(mode)
+    setNavMode(mode)
+  }
+
   return (
     <>
       <a className="skip" href="#contenido">Saltar al contenido</a>
-      <Header />
+      <Header mode={navMode} />
+      <NavSwitcher mode={navMode} onChange={changeNavMode} />
       <main id="contenido">
         <section className="hero">
           <div className="wrap hero-grid">
