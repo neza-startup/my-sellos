@@ -132,6 +132,13 @@ function Header() {
                     <NavChevronIcon />
                   </a>
                 ))}
+                <div className="nav-demo-footer">
+                  <p className="nav-demo-prompt">¿Tienes un negocio?</p>
+                  <a className="nav-demo-link" href={CONTACT_HREF} onClick={close}>
+                    Agendar demo
+                    <DemoArrowIcon className="nav-demo-arrow" />
+                  </a>
+                </div>
               </nav>
               <span className="nav-spacer-right" aria-hidden="true" />
               <div className="header-actions">
