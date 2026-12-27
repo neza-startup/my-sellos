@@ -60,8 +60,8 @@ export function NavChevronIcon() {
   return <FontAwesomeIcon icon={faChevronRight} className="nav-chevron" aria-hidden="true" />
 }
 
-export function DemoArrowIcon() {
-  return <FontAwesomeIcon icon={faArrowRight} className="btn-nav-demo-arrow" aria-hidden="true" />
+export function DemoArrowIcon({ className = 'btn-nav-demo-arrow' }) {
+  return <FontAwesomeIcon icon={faArrowRight} className={className} aria-hidden="true" />
 }
 
 export function NezaStar({ size = 22 }) {
