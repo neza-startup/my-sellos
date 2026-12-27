@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import BrandLockup from './BrandLockup.jsx'
 import Footer from './Footer.jsx'
 import { BenefitIcon, GoldStar, MenuToggleIcon } from './icons.jsx'
@@ -111,32 +112,45 @@ function Header() {
   const close = () => setOpen(false)
 
   return (
-    <header className={scrolled ? 'header is-scrolled' : 'header'} id="top">
-      <div className="header-inner">
-        <BrandLockup />
-        <div className="header-actions">
-          <nav className={open ? 'nav open' : 'nav'} id="site-menu" aria-label="Secciones">
-            {NAV.map((item, index) => (
-              <a key={item.href} href={item.href} onClick={close} ref={index === 0 ? firstLinkRef : undefined}>
-                {item.label}
-              </a>
-            ))}
-          </nav>
-          <a className="btn btn-primary btn-nav" href="#preventa">Prueba gratis</a>
-          <button
-            type="button"
-            className="menu-btn"
-            aria-expanded={open}
-            aria-controls="site-menu"
-            aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
-            onClick={() => setOpen((value) => !value)}
-            ref={buttonRef}
-          >
-            <MenuToggleIcon open={open} />
-          </button>
+    <>
+      <header className={scrolled ? 'header is-scrolled' : 'header'} id="top">
+        <div className="header-inner">
+          <BrandLockup />
+          <div className="header-actions">
+            <nav className={open ? 'nav open' : 'nav'} id="site-menu" aria-label="Secciones">
+              {NAV.map((item, index) => (
+                <a key={item.href} href={item.href} onClick={close} ref={index === 0 ? firstLinkRef : undefined}>
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+            <a className="btn btn-primary btn-nav" href="#preventa">Prueba gratis</a>
+            <button
+              type="button"
+              className="menu-btn"
+              aria-expanded={open}
+              aria-controls="site-menu"
+              aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
+              onClick={() => setOpen((value) => !value)}
+              ref={buttonRef}
+            >
+              <MenuToggleIcon open={open} />
+            </button>
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+      {createPortal(
+        <button
+          type="button"
+          className={open ? 'nav-backdrop is-visible' : 'nav-backdrop'}
+          aria-label="Cerrar menú"
+          aria-hidden={!open}
+          tabIndex={open ? 0 : -1}
+          onClick={close}
+        />,
+        document.body,
+      )}
+    </>
   )
 }
 
