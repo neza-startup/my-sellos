@@ -122,6 +122,7 @@ function Header() {
           <div className="nav-pill">
             <div className="header-inner nav-inner">
               <BrandLockup />
+              <span className="nav-spacer-left" aria-hidden="true" />
               <nav className={open ? 'nav open' : 'nav'} id="site-menu" aria-label="Secciones">
                 {NAV.map((item, index) => (
                   <a key={item.href} href={item.href} onClick={close} ref={index === 0 ? firstLinkRef : undefined}>
@@ -130,6 +131,7 @@ function Header() {
                   </a>
                 ))}
               </nav>
+              <span className="nav-spacer-right" aria-hidden="true" />
               <div className="header-actions">
                 <a className="btn btn-primary btn-nav" href="#preventa">Prueba gratis</a>
                 <button
