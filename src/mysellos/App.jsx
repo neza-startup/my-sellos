@@ -116,6 +116,7 @@ function Header() {
 
   return (
     <>
+      <div className={scrolled ? 'nav-blur is-visible' : 'nav-blur'} aria-hidden="true" />
       <header className={scrolled ? 'header is-scrolled' : 'header'} id="top">
         <div className="nav-shell">
           <div className="nav-pill">
