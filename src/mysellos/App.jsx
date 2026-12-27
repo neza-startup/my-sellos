@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import BrandLockup from './BrandLockup.jsx'
+import DemoModal from './DemoModal.jsx'
+import DemoSection from './DemoSection.jsx'
 import Footer from './Footer.jsx'
 import { BenefitIcon, DemoArrowIcon, GoldStar, MenuToggleIcon, NavChevronIcon } from './icons.jsx'
 import PhoneMockup from './PhoneMockup.jsx'
@@ -12,8 +14,6 @@ const NAV = [
   { href: '#beneficios', label: 'Beneficios' },
   { href: '#ejemplos', label: 'Ejemplos' },
 ]
-
-const CONTACT_HREF = 'https://www.nezastartup.com/#contact'
 
 const STEPS = [
   {
@@ -70,7 +70,7 @@ function Stamps({ total, filled }) {
   )
 }
 
-function Header() {
+function Header({ onAgendarDemo }) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const buttonRef = useRef(null)
@@ -117,6 +117,12 @@ function Header() {
 
   const close = () => setOpen(false)
 
+  const openDemo = (event) => {
+    event.preventDefault()
+    close()
+    onAgendarDemo?.()
+  }
+
   return (
     <>
       <div className={scrolled ? 'nav-blur is-visible' : 'nav-blur'} aria-hidden="true" />
@@ -135,7 +141,7 @@ function Header() {
                 ))}
                 <div className="nav-demo-footer">
                   <p className="nav-demo-prompt">¿Tienes un negocio?</p>
-                  <a className="nav-demo-link" href={CONTACT_HREF} onClick={close}>
+                  <a className="nav-demo-link" href="#demo" onClick={openDemo}>
                     Agendar demo
                     <DemoArrowIcon className="nav-demo-arrow" />
                   </a>
@@ -143,7 +149,7 @@ function Header() {
               </nav>
               <span className="nav-spacer-right" aria-hidden="true" />
               <div className="header-actions">
-                <a className="btn btn-nav-demo" href={CONTACT_HREF}>
+                <a className="btn btn-nav-demo" href="#demo" onClick={openDemo}>
                   Agendar demo
                   <DemoArrowIcon />
                 </a>
@@ -180,10 +186,14 @@ function Header() {
 }
 
 function App() {
+  const [demoOpen, setDemoOpen] = useState(false)
+  const openDemo = useCallback(() => setDemoOpen(true), [])
+  const closeDemo = useCallback(() => setDemoOpen(false), [])
+
   return (
     <>
       <a className="skip" href="#contenido">Saltar al contenido</a>
-      <Header />
+      <Header onAgendarDemo={openDemo} />
       <main id="contenido">
         <section className="hero">
           <div className="wrap hero-grid">
@@ -277,9 +287,14 @@ function App() {
             </div>
           </div>
         </section>
+
+        <section className="section demo-section" id="demo">
+          <DemoSection />
+        </section>
       </main>
       <Footer />
       <WhatsAppFloat />
+      <DemoModal open={demoOpen} onClose={closeDemo} />
     </>
   )
 }
