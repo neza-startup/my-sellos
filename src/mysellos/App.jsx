@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import BrandLockup from './BrandLockup.jsx'
 import Footer from './Footer.jsx'
-import { BenefitIcon, GoldStar, Icon } from './icons.jsx'
+import { BenefitIcon, GoldStar, MenuToggleIcon } from './icons.jsx'
 import PhoneMockup from './PhoneMockup.jsx'
 import PresaleForm, { WHATSAPP_URL } from './PresaleForm.jsx'
 
@@ -82,6 +82,16 @@ function Header() {
   }, [open])
 
   useEffect(() => {
+    const media = window.matchMedia('(min-width: 768px)')
+    const onChange = () => {
+      if (media.matches) setOpen(false)
+    }
+    onChange()
+    media.addEventListener('change', onChange)
+    return () => media.removeEventListener('change', onChange)
+  }, [])
+
+  useEffect(() => {
     if (open) {
       wasOpen.current = true
       firstLinkRef.current?.focus()
@@ -109,11 +119,11 @@ function Header() {
             className="menu-btn"
             aria-expanded={open}
             aria-controls="site-menu"
+            aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
             onClick={() => setOpen((value) => !value)}
             ref={buttonRef}
           >
-            <Icon name={open ? 'close' : 'menu'} />
-            <span className="sr-only">{open ? 'Cerrar menú' : 'Abrir menú'}</span>
+            <MenuToggleIcon open={open} />
           </button>
           <a className="btn btn-primary btn-nav" href="#preventa">Prueba gratis</a>
         </div>
