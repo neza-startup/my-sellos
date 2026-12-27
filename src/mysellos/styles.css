@@ -1893,7 +1893,7 @@ legend {
     justify-content: center;
     width: 100%;
     max-width: 100vw;
-    height: 64px;
+    height: 88px;
     padding: 0;
     background: #ffffff;
     border: 1px solid transparent;
@@ -1974,7 +1974,13 @@ legend {
   }
 
   main {
-    padding-top: 64px;
+    padding-top: 88px;
+  }
+
+  section[id],
+  #top,
+  #inicio {
+    scroll-margin-top: 96px;
   }
 }
 
