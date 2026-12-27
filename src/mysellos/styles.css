@@ -2599,13 +2599,15 @@ legend {
   flex: none;
   width: 23px;
   height: 23px;
-  color: #2563eb;
+  border-radius: 999px;
+  background: #e2b11f;
+  color: #ffffff;
 }
 
 .ms-demo-check svg {
   display: block;
-  width: 23px;
-  height: 23px;
+  width: 11px;
+  height: 11px;
 }
 
 .ms-demo-wa {
@@ -2626,7 +2628,7 @@ legend {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  color: #1faf55;
+  color: #25d366;
   font-weight: 500;
 }
 
@@ -2642,20 +2644,20 @@ legend {
   display: block;
   width: 15px;
   height: 15px;
-  color: #1faf55;
+  color: #25d366;
 }
 
 .ms-demo-wa-brand .ms-external-arrow {
   width: 0.82em;
   height: 0.82em;
   margin-left: 0;
-  color: #1faf55;
+  color: #25d366;
 }
 
 .ms-demo-wa:hover .ms-demo-wa-brand,
 .ms-demo-wa:hover .ms-demo-wa-brand svg,
 .ms-demo-wa:hover .ms-demo-wa-brand .ms-external-arrow {
-  color: #189447;
+  color: #25d366;
 }
 
 .ms-demo-cal {
@@ -2898,7 +2900,7 @@ body.ms-demo-modal-open .wa-float {
 
 @media (max-width: 1079px) {
   .demo-section {
-    padding: 32px 0 24px;
+    padding: 32px 0 4px;
   }
 
   .ms-demo {
@@ -2906,7 +2908,7 @@ body.ms-demo-modal-open .wa-float {
     align-items: stretch;
     gap: 28px;
     width: 100%;
-    padding: 3px 20px 22px;
+    padding: 3px 20px 4px;
   }
 
   .ms-demo-copy {
@@ -2965,7 +2967,7 @@ body.ms-demo-modal-open .wa-float {
   }
 
   .ms-demo-cal-placeholder {
-    height: 700px;
+    height: 536px;
   }
 }
 

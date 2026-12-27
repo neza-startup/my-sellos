@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
-import { faCircleCheck } from '@fortawesome/free-solid-svg-icons'
+import { faCheck } from '@fortawesome/free-solid-svg-icons'
 import { WHATSAPP_DEMO_URL } from './calendly.js'
 import CalendlyEmbed from './CalendlyEmbed.jsx'
 import ExternalArrow from './ExternalArrow.jsx'
@@ -44,7 +44,7 @@ export default function DemoSection() {
           {CHECKS.map((item) => (
             <li key={item}>
               <span className="ms-demo-check" aria-hidden="true">
-                <FontAwesomeIcon icon={faCircleCheck} />
+                <FontAwesomeIcon icon={faCheck} />
               </span>
               <span>{item}</span>
             </li>
@@ -61,7 +61,7 @@ export default function DemoSection() {
       </div>
       <div className="ms-demo-cal">
         {embedReady ? (
-          <CalendlyEmbed title="Selecciona día y hora para tu demo" heightPad={0} />
+          <CalendlyEmbed title="Selecciona día y hora para tu demo" heightPad={0} compactMobile />
         ) : (
           <div className="ms-demo-cal-placeholder" aria-hidden="true" />
         )}
