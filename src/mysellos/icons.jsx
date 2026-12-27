@@ -5,6 +5,7 @@ import {
   faBell,
   faBellConcierge,
   faBreadSlice,
+  faChevronRight,
   faMugHot,
   faScissors,
   faStore,
@@ -52,6 +53,10 @@ export function BenefitIcon({ name }) {
 
 export function MenuToggleIcon({ open }) {
   return <FontAwesomeIcon icon={open ? faXmark : faBars} className="menu-fa" aria-hidden="true" />
+}
+
+export function NavChevronIcon() {
+  return <FontAwesomeIcon icon={faChevronRight} className="nav-chevron" aria-hidden="true" />
 }
 
 export function NezaStar({ size = 22 }) {
