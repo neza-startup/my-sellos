@@ -1055,7 +1055,8 @@ h2 {
 }
 
 .section.presale {
-  padding-bottom: 40px;
+  padding-top: 40px;
+  padding-bottom: 48px;
 }
 
 .presale-intro {
@@ -1813,7 +1814,7 @@ legend {
   }
 
   .section.presale {
-    padding: 120px 0 40px;
+    padding: 72px 0 48px;
   }
 
   .steps {
@@ -2528,7 +2529,7 @@ legend {
 
 .demo-section {
   background: #ffffff;
-  padding: 48px 0 40px;
+  padding: 72px 0 40px;
 }
 
 .ms-demo {
@@ -2896,7 +2897,7 @@ body.ms-demo-modal-open .wa-float {
 
 @media (max-width: 1079px) {
   .demo-section {
-    padding: 40px 0 48px;
+    padding: 72px 0 40px;
   }
 
   .ms-demo {
@@ -3026,7 +3027,7 @@ body.ms-demo-modal-open .wa-float {
 
 @media (min-width: 900px) {
   .demo-section {
-    padding: 72px 0 48px;
+    padding: 120px 0 40px;
   }
 }
 
