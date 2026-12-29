@@ -276,11 +276,11 @@ function App() {
           </div>
         </section>
 
-        <PresaleForm />
-
         <section className="section demo-section" id="demo">
           <DemoSection />
         </section>
+
+        <PresaleForm />
 
         <section className="section cta-section" aria-labelledby="cierre">
           <div className="wrap">
