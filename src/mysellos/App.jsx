@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import BrandLockup from './BrandLockup.jsx'
+import ContactChannels from './ContactChannels.jsx'
 import DemoModal from './DemoModal.jsx'
 import DemoSection from './DemoSection.jsx'
 import Footer from './Footer.jsx'
@@ -281,6 +282,8 @@ function App() {
         </section>
 
         <PresaleForm />
+
+        <ContactChannels />
 
         <section className="section cta-section" aria-labelledby="cierre">
           <div className="wrap">

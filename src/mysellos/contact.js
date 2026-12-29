@@ -1,0 +1,13 @@
+export const PHONE_TEL = 'tel:+527774447232'
+export const PHONE_LABEL = '+52 777 444 7232'
+export const EMAIL_MAILTO = 'mailto:contact@nezastartup.com'
+export const EMAIL_LABEL = 'contact@nezastartup.com'
+export const NEZA_URL = 'https://nezastartup.com'
+export const NEZA_HOST = 'nezastartup.com'
+export const INSTAGRAM_URL = 'https://www.instagram.com/neza.startup'
+export const FACEBOOK_URL = 'https://www.facebook.com/neza.startup'
+export const LINK_IN_BIO_URL = 'https://www.nezastartup.com/link-in-bio'
+export const CONTACT_MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=Cuernavaca%20y%20CDMX%2C%20M%C3%A9xico'
+export const CONTACT_WHATSAPP_URL = 'https://wa.me/527774447232'
+export const CONTACT_SECTION_ID = 'contacto'
+export const CONTACT_SECTION_HREF = `#${CONTACT_SECTION_ID}`
