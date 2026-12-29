@@ -3064,3 +3064,184 @@ body.ms-demo-modal-open .wa-float {
     filter: drop-shadow(0px 12px 17px rgba(0, 0, 0, 0.14));
   }
 }
+
+.ms-contact-options {
+  --contact-options-link: #0b0b0f;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 8px;
+  width: max-content;
+  max-width: none;
+  margin: 19px 0 0;
+  color: #6b6560;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.ms-contact-options-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--contact-options-link);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ms-contact-options-link svg {
+  display: block;
+  width: 12px;
+  height: 12px;
+}
+
+.ms-channels {
+  background: #ffffff;
+}
+
+.ms-channels-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(1440px, 100%);
+  margin-inline: auto;
+  padding: 0 20px;
+}
+
+.ms-channels-header {
+  align-items: center;
+  width: min(980px, 100%);
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.ms-channels-header h2,
+.ms-channels-header .section-sub {
+  margin: 0;
+  width: 100%;
+}
+
+.ms-channels-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  width: min(900px, 100%);
+}
+
+.ms-channels-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  min-width: 0;
+  height: 48px;
+  padding: 0 18px;
+  border: 1px solid #ededf0;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #18181b;
+  text-decoration: none;
+}
+
+.ms-channels-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  line-height: 0;
+}
+
+.ms-channels-icon svg {
+  display: block;
+  width: auto;
+  height: 18px;
+  max-width: 18px;
+}
+
+.ms-channels-icon-muted { color: #a1a1aa; }
+.ms-channels-icon-whatsapp { color: #25d366; }
+.ms-channels-icon-instagram { color: #e1306c; }
+.ms-channels-icon-facebook { color: #1877f2; }
+.ms-channels-icon-location { color: #ea4335; }
+
+.ms-channels-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: #18181b;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.ms-channels-label-short {
+  display: none;
+}
+
+.ms-channels-pill .ms-external-arrow,
+.ms-channels-arrow-right {
+  display: block;
+  flex: none;
+  width: 12px;
+  height: 12px;
+  margin-left: 0;
+  color: #a1a1aa;
+}
+
+@media (max-width: 959px) {
+  .ms-channels-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: min(560px, 100%);
+  }
+
+  .ms-channels-pill-location {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - 10px) / 2);
+  }
+}
+
+@media (max-width: 767px) {
+  .ms-channels-grid {
+    width: min(350px, 100%);
+  }
+
+  .ms-channels-label-full {
+    display: none;
+  }
+
+  .ms-channels-label-short {
+    display: inline;
+  }
+
+  .ms-contact-options {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    width: auto;
+    max-width: 100%;
+    white-space: normal;
+  }
+}
+
+@media (min-width: 1280px) {
+  .ms-demo {
+    width: min(1248px, 100%);
+  }
+
+  .ms-demo-copy {
+    flex-basis: 488px;
+    width: 488px;
+    max-width: 488px;
+  }
+}
+
+@media (min-width: 1080px) and (max-width: 1279px) {
+  .ms-contact-options {
+    letter-spacing: -0.55px;
+  }
+}
