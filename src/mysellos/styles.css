@@ -3123,6 +3123,15 @@ body.ms-demo-modal-open .wa-float {
   width: 100%;
 }
 
+.ms-channels-header h2 {
+  color: #111111;
+  font-weight: 700;
+}
+
+.ms-channels-header .section-sub {
+  color: #737373;
+}
+
 .ms-channels-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -3138,9 +3147,10 @@ body.ms-demo-modal-open .wa-float {
   min-width: 0;
   height: 48px;
   padding: 0 18px;
-  border: 1px solid #ededf0;
-  border-radius: 999px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
   background: #ffffff;
+  box-shadow: none;
   color: #18181b;
   text-decoration: none;
 }
@@ -3162,7 +3172,7 @@ body.ms-demo-modal-open .wa-float {
   max-width: 18px;
 }
 
-.ms-channels-icon-muted { color: #a1a1aa; }
+.ms-channels-icon-muted { color: #111111; }
 .ms-channels-icon-whatsapp { color: #25d366; }
 .ms-channels-icon-instagram { color: #e1306c; }
 .ms-channels-icon-facebook { color: #1877f2; }
@@ -3189,7 +3199,7 @@ body.ms-demo-modal-open .wa-float {
   width: 12px;
   height: 12px;
   margin-left: 0;
-  color: #a1a1aa;
+  color: #111111;
 }
 
 @media (max-width: 959px) {
