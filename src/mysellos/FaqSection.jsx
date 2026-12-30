@@ -2,7 +2,6 @@ import { useId, useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faMinus, faPlus } from '@fortawesome/free-solid-svg-icons'
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
-import { GoldStar } from './icons.jsx'
 import { CONTACT_WHATSAPP_URL } from './contact.js'
 
 const FAQS = [
@@ -44,9 +43,8 @@ export default function FaqSection() {
     <section className="section faq-section" id="preguntas" aria-labelledby="preguntas-titulo">
       <div className="faq-inner">
         <div className="faq-head">
-          <p className="section-pill"><GoldStar size={14} />Preguntas frecuentes</p>
           <h2 id="preguntas-titulo">Preguntas frecuentes</h2>
-          <p className="faq-sub">Lo que más nos preguntan antes de armar tu tarjeta de lealtad.</p>
+          <p className="faq-sub">Lo que más nos preguntan antes de hacer tu tarjeta de lealtad.</p>
         </div>
 
         <div className="faq-list">
