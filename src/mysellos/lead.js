@@ -81,7 +81,7 @@ export function validateLead(input) {
   if (!BUSINESS_TYPES.includes(businessType)) fields.businessType = 'Elige el tipo de negocio.'
   if (!BUSINESS.test(businessName)) fields.businessName = 'Escribe el nombre de tu negocio.'
   if (!NAME.test(name)) fields.name = 'Escribe tu nombre.'
-  if (!whatsapp) fields.whatsapp = 'Escribe un WhatsApp de 10 dígitos.'
+  if (!whatsapp) fields.whatsapp = 'Escribe un teléfono de 10 dígitos.'
   if (!CITY.test(city)) fields.city = 'Escribe tu ciudad.'
   if (email && (email.length > 120 || !EMAIL.test(email))) fields.email = 'Escribe un correo válido.'
 
@@ -99,72 +99,4 @@ export function validateLead(input) {
   }
   if (email) lead.email = email
   return { ok: true, lead }
-}
-
-function webhookUrl(env) {
-  const raw = String(env?.MYSELLOS_LEADS_WEBHOOK_URL || '').trim()
-  if (!raw) return { missing: true }
-  let url
-  try {
-    url = new URL(raw)
-  } catch {
-    return { invalid: true }
-  }
-  const local = url.hostname === 'localhost' || url.hostname === '127.0.0.1'
-  if (url.protocol === 'https:' || (url.protocol === 'http:' && local)) return { url }
-  return { invalid: true }
-}
-
-export async function processLead(input, env, fetchImpl = fetch) {
-  const validated = validateLead(input)
-  if (validated.dropped) return { status: 200, body: { ok: true } }
-  if (!validated.ok) {
-    return { status: 400, body: { ok: false, error: MESSAGES.invalid, fields: validated.fields } }
-  }
-
-  const webhook = webhookUrl(env)
-  if (webhook.missing || webhook.invalid) {
-    console.error(webhook.missing ? 'mysellos lead: MYSELLOS_LEADS_WEBHOOK_URL is not set' : 'mysellos lead: webhook URL is invalid')
-    return { status: 503, body: { ok: false, error: MESSAGES.unset } }
-  }
-
-  try {
-    const response = await fetchImpl(webhook.url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(validated.lead),
-      redirect: 'follow',
-      signal: AbortSignal.timeout(8000),
-    })
-    if (!response.ok) {
-      console.error(`mysellos lead: webhook responded ${response.status}`)
-      return { status: 502, body: { ok: false, error: MESSAGES.forward } }
-    }
-    return { status: 200, body: { ok: true } }
-  } catch (error) {
-    console.error(`mysellos lead: webhook request failed (${error?.name || 'Error'})`)
-    return { status: 502, body: { ok: false, error: MESSAGES.forward } }
-  }
-}
-
-export async function handleLeadRequest({ method, contentType, origin, body, env, fetchImpl }) {
-  if (method !== 'POST') return { status: 405, body: { ok: false, error: MESSAGES.method } }
-  if (!originAllowed(origin)) return { status: 403, body: { ok: false, error: MESSAGES.origin } }
-  if (!String(contentType || '').toLowerCase().includes('application/json')) {
-    return { status: 415, body: { ok: false, error: MESSAGES.type } }
-  }
-
-  let data = body
-  if (typeof data === 'string') {
-    if (data.length > 8000) return { status: 413, body: { ok: false, error: MESSAGES.large } }
-    try {
-      data = JSON.parse(data || '')
-    } catch {
-      return { status: 400, body: { ok: false, error: MESSAGES.read } }
-    }
-  }
-  if (!data || typeof data !== 'object' || Array.isArray(data)) {
-    return { status: 400, body: { ok: false, error: MESSAGES.read } }
-  }
-  return processLead(data, env, fetchImpl)
 }

@@ -150,7 +150,7 @@ function PresaleForm() {
                   {errors.name ? <p id={`${baseId}-nombre-error`} className="field-error">{errors.name}</p> : null}
                 </div>
                 <div className="field">
-                  <label htmlFor={`${baseId}-whatsapp`}>WhatsApp</label>
+                  <label htmlFor={`${baseId}-whatsapp`}>Teléfono</label>
                   <input
                     id={`${baseId}-whatsapp`}
                     name="whatsapp"
@@ -195,7 +195,7 @@ function PresaleForm() {
               ) : null}
 
               <div className="form-footer">
-                <p>Te escribimos por WhatsApp. Sin compromiso.</p>
+                <p>Sin compromiso, te respondemos en menos de 24 horas</p>
                 <button type="submit" className="btn btn-primary" disabled={status === 'sending'} aria-busy={status === 'sending'}>
                   {status === 'sending' ? 'Enviando…' : 'Apartar mi lugar'}
                 </button>
