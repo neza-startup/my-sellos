@@ -22,9 +22,9 @@ export default defineConfig([
     },
   },
   {
-    files: ['api/**/*.js', 'vite.config.js', '**/*.test.js'],
+    files: ['api/**/*.js', 'vite.config.js', '**/*.test.js', 'src/mysellos/leadDelivery.js'],
     languageOptions: {
-      globals: globals.node,
+      globals: { ...globals.browser, ...globals.node },
     },
   },
 ])

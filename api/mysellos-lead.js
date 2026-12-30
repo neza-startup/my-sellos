@@ -1,4 +1,5 @@
-import { handleLeadRequest, MESSAGES } from '../src/mysellos/lead.js'
+import { MESSAGES } from '../src/mysellos/lead.js'
+import { handleLeadRequest } from '../src/mysellos/leadDelivery.js'
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store')

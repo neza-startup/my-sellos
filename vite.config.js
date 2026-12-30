@@ -2,7 +2,8 @@ import { fileURLToPath } from 'node:url'
 import react, { reactCompilerPreset } from '@vitejs/plugin-react'
 import babel from '@rolldown/plugin-babel'
 import { defineConfig, loadEnv } from 'vite'
-import { MESSAGES, handleLeadRequest } from './src/mysellos/lead.js'
+import { MESSAGES } from './src/mysellos/lead.js'
+import { handleLeadRequest } from './src/mysellos/leadDelivery.js'
 
 const root = fileURLToPath(new URL('.', import.meta.url))
 

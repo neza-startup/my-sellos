@@ -12,7 +12,7 @@ npm run build
 npm run lint
 ```
 
-Local development serves the presale form at `POST /api/mysellos-lead`. Copy `.env.example` to `.env` and set `MYSELLOS_LEADS_WEBHOOK_URL` to forward leads.
+Local development serves the presale form at `POST /api/mysellos-lead`. Copy `.env.example` to `.env` and set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, and `SMTP_FROM` so each valid lead is emailed to `contact@nezastartup.com`. `MYSELLOS_LEADS_WEBHOOK_URL` is optional: when set, the same lead is also forwarded there.
 
 ## Assets
 
