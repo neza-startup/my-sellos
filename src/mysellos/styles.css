@@ -3255,3 +3255,224 @@ body.ms-demo-modal-open .wa-float {
     letter-spacing: -0.55px;
   }
 }
+
+.faq-section {
+  background: #ffffff;
+}
+
+.faq-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  width: min(1200px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+.faq-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  text-align: center;
+}
+
+.faq-head h2 {
+  margin: 0;
+  width: 100%;
+  color: #111111;
+}
+
+.faq-sub {
+  margin: 0;
+  width: 100%;
+  color: #737373;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(820px, 100%);
+}
+
+.faq-item {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 20px;
+  border: 1px solid #e7e7e7;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: none;
+}
+
+.faq-item h3 {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: 0;
+  line-height: inherit;
+}
+
+.faq-q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #111111;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.faq-q:focus-visible {
+  outline: 2px solid #111111;
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.faq-q-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: #111111;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.faq-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  color: #111111;
+  line-height: 0;
+}
+
+.faq-icon svg,
+.faq-icon .svg-inline--fa {
+  display: block;
+  width: 14px;
+  height: 16px;
+}
+
+.faq-a {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 280ms ease, opacity 280ms ease;
+}
+
+.faq-item.is-open .faq-a {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.faq-a-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.faq-a p {
+  margin: 0;
+  padding-top: 12px;
+  color: #737373;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.faq-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.faq-cta p {
+  margin: 0;
+  color: #111111;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: normal;
+}
+
+.faq-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-sizing: border-box;
+  height: 50px;
+  padding: 15px 24px;
+  border-radius: 999px;
+  background: #1faf55;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.faq-whatsapp:hover {
+  background: #1a9a4b;
+}
+
+.faq-whatsapp-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  line-height: 0;
+}
+
+.faq-whatsapp-icon svg,
+.faq-whatsapp-icon .svg-inline--fa {
+  display: block;
+  width: 16px;
+  height: 18px;
+}
+
+@media (min-width: 900px) {
+  .faq-inner {
+    gap: 56px;
+    width: min(1200px, calc(100% - 80px));
+  }
+
+  .faq-sub {
+    font-size: 18px;
+  }
+
+  .faq-list {
+    gap: 16px;
+  }
+
+  .faq-item {
+    padding: 26px 32px;
+  }
+
+  .faq-q-text {
+    font-size: 20px;
+    line-height: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-a {
+    transition: none;
+  }
+}
