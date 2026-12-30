@@ -4,6 +4,7 @@ import BrandLockup from './BrandLockup.jsx'
 import ContactChannels from './ContactChannels.jsx'
 import DemoModal from './DemoModal.jsx'
 import DemoSection from './DemoSection.jsx'
+import FaqSection from './FaqSection.jsx'
 import Footer from './Footer.jsx'
 import { BenefitIcon, DemoArrowIcon, GoldStar, MenuToggleIcon, NavChevronIcon } from './icons.jsx'
 import PhoneMockup from './PhoneMockup.jsx'
@@ -284,6 +285,8 @@ function App() {
         <PresaleForm />
 
         <ContactChannels />
+
+        <FaqSection />
 
         <section className="section cta-section" aria-labelledby="cierre">
           <div className="wrap">
