@@ -436,6 +436,110 @@ svg {
   text-wrap: pretty;
 }
 
+.marquee {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  overflow: hidden;
+  background: #ffffff;
+  border-top: 1px solid #e4e4e7;
+  border-bottom: 1px solid #e4e4e7;
+  padding: 26px 0;
+}
+
+.marquee-track {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: max-content;
+}
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  flex-shrink: 0;
+  padding-right: 32px;
+}
+
+.marquee-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.marquee-item p {
+  margin: 0;
+  color: #111111;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.marquee-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: #111111;
+  line-height: 0;
+}
+
+.marquee-icon svg,
+.marquee-icon .svg-inline--fa {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 18px;
+  max-height: 18px;
+}
+
+.marquee-fade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 110px;
+  pointer-events: none;
+}
+
+.marquee-fade-left {
+  left: 0;
+  background: linear-gradient(to right, #ffffff, rgba(255, 255, 255, 0));
+}
+
+.marquee-fade-right {
+  right: 0;
+  background: linear-gradient(to left, #ffffff, rgba(255, 255, 255, 0));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marquee {
+    justify-content: flex-start;
+  }
+
+  .marquee-track {
+    animation: marquee-scroll 72s linear infinite;
+  }
+}
+
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
 .phone-wrap {
   display: flex;
   justify-content: center;
