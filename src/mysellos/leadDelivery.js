@@ -113,6 +113,24 @@ function sendWithSmtp(mail, smtp) {
   return transporter.sendMail(mail)
 }
 
+function smtpFailureLog(error) {
+  const code = error?.code || ''
+  const responseCode = error?.responseCode ?? ''
+  const command = error?.command || ''
+  return `mysellos lead: SMTP failed code=${code} responseCode=${responseCode} command=${command}`
+}
+
+function addressList(value) {
+  if (!Array.isArray(value)) return []
+  return value.map((entry) => String(entry || '').toLowerCase())
+}
+
+function recipientAccepted(info, recipient) {
+  const target = String(recipient || '').toLowerCase()
+  if (!target) return false
+  return addressList(info?.accepted).some((entry) => entry === target || entry.includes(target))
+}
+
 async function forwardWebhook(lead, env, fetchImpl) {
   const webhook = webhookUrl(env)
   if (webhook.missing) return
@@ -139,7 +157,10 @@ async function forwardWebhook(lead, env, fetchImpl) {
 
 export async function processLead(input, env, fetchImpl = fetch, sendMail) {
   const validated = validateLead(input)
-  if (validated.dropped) return { status: 200, body: { ok: true } }
+  if (validated.dropped) {
+    console.warn('mysellos lead: honeypot drop')
+    return { status: 200, body: { ok: true } }
+  }
   if (!validated.ok) {
     return { status: 400, body: { ok: false, error: MESSAGES.invalid, fields: validated.fields } }
   }
@@ -160,13 +181,22 @@ export async function processLead(input, env, fetchImpl = fetch, sendMail) {
   }
   if (validated.lead.email) mail.replyTo = validated.lead.email
 
+  let info
   try {
     const deliver = sendMail || ((payload) => sendWithSmtp(payload, smtp))
-    await deliver(mail)
+    info = await deliver(mail)
   } catch (error) {
-    console.error(`mysellos lead: email failed (${error?.name || 'Error'})`)
+    console.warn(smtpFailureLog(error))
     return { status: 502, body: { ok: false, error: MESSAGES.forward } }
   }
+
+  const acceptedCount = Array.isArray(info?.accepted) ? info.accepted.length : 0
+  if (!recipientAccepted(info, smtp.to)) {
+    console.warn(`mysellos lead: SMTP recipient not accepted accepted=${acceptedCount}`)
+    return { status: 502, body: { ok: false, error: MESSAGES.forward } }
+  }
+
+  console.info(`mysellos lead: SMTP accepted messageId=${info?.messageId || ''} accepted=${acceptedCount}`)
 
   await forwardWebhook(validated.lead, env, fetchImpl)
   return { status: 200, body: { ok: true } }
