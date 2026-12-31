@@ -217,7 +217,7 @@ function App() {
 
         <Marquee />
 
-        <section className="section band" id="como-funciona">
+        <section className="section" id="como-funciona">
           <div className="wrap">
             <div className="section-head">
               <p className="section-pill"><GoldStar size={14} />Cómo funciona</p>
