@@ -23,11 +23,11 @@ const FAQS = [
   },
   {
     q: '¿Qué es la prueba gratis?',
-    a: 'El botón "Prueba gratis" te lleva a la preventa. Ahí dejas tus datos y te escribimos por WhatsApp para armar tu tarjeta personalizada. La consulta es gratis y sin compromiso.',
+    a: 'El botón "Prueba gratis" te lleva a la preventa. Ahí dejas tus datos y te escribimos por WhatsApp para hacer tu tarjeta personalizada. La consulta es gratis y sin compromiso.',
   },
   {
     q: '¿Cómo aparto mi tarjeta en preventa?',
-    a: 'Llena el formulario de preventa con tu negocio, tu nombre, tu teléfono y tu ciudad. Te escribimos por WhatsApp para armar tu tarjeta personalizada. Sin compromiso, te respondemos en menos de 24 horas.',
+    a: 'Llena el formulario de preventa con tu negocio, tu nombre, tu teléfono y tu ciudad. Te escribimos por WhatsApp para hacer tu tarjeta personalizada. Sin compromiso, te respondemos en menos de 24 horas.',
   },
   {
     q: '¿Dónde están?',
