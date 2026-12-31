@@ -7,6 +7,7 @@ import DemoSection from './DemoSection.jsx'
 import FaqSection from './FaqSection.jsx'
 import Footer from './Footer.jsx'
 import { BenefitIcon, DemoArrowIcon, GoldStar, MenuToggleIcon, NavChevronIcon } from './icons.jsx'
+import Marquee from './Marquee.jsx'
 import PhoneMockup from './PhoneMockup.jsx'
 import PresaleForm, { WHATSAPP_URL } from './PresaleForm.jsx'
 import WhatsAppFloat from './WhatsAppFloat.jsx'
@@ -213,6 +214,8 @@ function App() {
             <PhoneMockup />
           </div>
         </section>
+
+        <Marquee />
 
         <section className="section band" id="como-funciona">
           <div className="wrap">
