@@ -25,6 +25,15 @@ const SMTP_ENV = {
   SMTP_FROM: 'Neza <noreply@example.com>',
 }
 
+function acceptedMail(mail, sent) {
+  if (sent) sent.push(mail)
+  return {
+    accepted: [LEAD_TO_EMAIL],
+    rejected: [],
+    messageId: '<test-message@smtp>',
+  }
+}
+
 function request(body, extra = {}) {
   return handleLeadRequest({
     method: 'POST',
@@ -32,12 +41,35 @@ function request(body, extra = {}) {
     origin: 'http://localhost:5173',
     body: JSON.stringify(body),
     env: SMTP_ENV,
-    sendMail: async () => {},
+    sendMail: async (mail) => acceptedMail(mail),
     fetchImpl: async () => {
       throw new Error('should not fetch')
     },
     ...extra,
   })
+}
+
+function captureLogs() {
+  const lines = []
+  const original = {
+    info: console.info,
+    warn: console.warn,
+    error: console.error,
+  }
+  const record = (level) => (...args) => {
+    lines.push(`${level}:${args.map(String).join(' ')}`)
+  }
+  console.info = record('info')
+  console.warn = record('warn')
+  console.error = record('error')
+  return {
+    lines,
+    restore() {
+      console.info = original.info
+      console.warn = original.warn
+      console.error = original.error
+    },
+  }
 }
 
 test('rejects non-POST and bad content type without sending email', async () => {
@@ -96,17 +128,39 @@ test('returns 503 when SMTP is unset even if the webhook is configured', async (
 })
 
 test('drops honeypot submissions without sending email', async () => {
-  const result = await request(
-    { ...valid, fax_number: 'https://spam.example' },
-    {
-      env: {},
-      sendMail: async () => {
-        throw new Error('should not mail')
+  const logs = captureLogs()
+  try {
+    const result = await request(
+      { ...valid, nz_hp_check: 'https://spam.example' },
+      {
+        env: {},
+        sendMail: async () => {
+          throw new Error('should not mail')
+        },
       },
+    )
+    assert.equal(result.status, 200)
+    assert.deepEqual(result.body, { ok: true })
+    assert.equal(logs.lines.some((line) => line.includes('honeypot drop')), true)
+    assert.equal(logs.lines.some((line) => line.includes(valid.name)), false)
+    assert.equal(logs.lines.some((line) => line.includes(valid.whatsapp)), false)
+    assert.equal(logs.lines.some((line) => line.includes(valid.businessName)), false)
+  } finally {
+    logs.restore()
+  }
+})
+
+test('does not treat the old fax_number field as a honeypot', async () => {
+  const sent = []
+  const result = await request(
+    { ...valid, fax_number: '7774447232' },
+    {
+      sendMail: async (mail) => acceptedMail(mail, sent),
     },
   )
   assert.equal(result.status, 200)
-  assert.deepEqual(result.body, { ok: true })
+  assert.equal(result.body.ok, true)
+  assert.equal(sent.length, 1)
 })
 
 test('rejects a foreign origin', async () => {
@@ -125,9 +179,7 @@ test('sends a Spanish email with escaped HTML and a WhatsApp link', async () => 
       stage: 'Otro',
     },
     {
-      sendMail: async (mail) => {
-        sent.push(mail)
-      },
+      sendMail: async (mail) => acceptedMail(mail, sent),
     },
   )
 
@@ -171,9 +223,7 @@ test('escapes HTML in the email body', () => {
 test('omits reply-to and email line when the lead has no email', async () => {
   const sent = []
   const result = await request(valid, {
-    sendMail: async (mail) => {
-      sent.push(mail)
-    },
+    sendMail: async (mail) => acceptedMail(mail, sent),
   })
   assert.equal(result.status, 200)
   assert.equal(sent[0].replyTo, undefined)
@@ -198,9 +248,7 @@ test('succeeds when email is sent even if the optional webhook fails', async () 
   const sent = []
   const result = await request(valid, {
     env: { ...SMTP_ENV, MYSELLOS_LEADS_WEBHOOK_URL: 'http://127.0.0.1:9/hook' },
-    sendMail: async (mail) => {
-      sent.push(mail)
-    },
+    sendMail: async (mail) => acceptedMail(mail, sent),
     fetchImpl: async () => ({ ok: false, status: 500 }),
   })
   assert.equal(result.status, 200)
@@ -230,9 +278,7 @@ test('forwards the lead to the webhook after email succeeds', async () => {
       origin: 'https://mysellos.nezastartup.com',
       body: JSON.stringify({ ...valid, email: 'ana@example.com', source: 'spoofed', stage: 'Otro' }),
       env: { ...SMTP_ENV, MYSELLOS_LEADS_WEBHOOK_URL: `http://127.0.0.1:${port}/leads` },
-      sendMail: async (mail) => {
-        sent.push(mail)
-      },
+      sendMail: async (mail) => acceptedMail(mail, sent),
     })
     assert.equal(result.status, 200)
     assert.equal(result.body.ok, true)
@@ -248,6 +294,7 @@ test('forwards the lead to the webhook after email succeeds', async () => {
     assert.equal(received[0].stage, LEAD_STAGE)
     assert.equal(received[0].source, 'mySellos landing')
     assert.equal(received[0].stage, 'Preventa')
+    assert.equal(received[0].nz_hp_check, undefined)
     assert.equal(received[0].fax_number, undefined)
   } finally {
     server.close()
@@ -255,12 +302,64 @@ test('forwards the lead to the webhook after email succeeds', async () => {
 })
 
 test('degrades when sending the email fails', async () => {
-  const down = await request(valid, {
-    sendMail: async () => {
-      throw new Error('smtp down')
-    },
-  })
-  assert.equal(down.status, 502)
-  assert.equal(down.body.ok, false)
-  assert.equal(down.body.error, 'No pudimos guardar tu lugar. Inténtalo de nuevo en un momento o escríbenos por WhatsApp.')
+  const logs = captureLogs()
+  try {
+    const down = await request(valid, {
+      sendMail: async () => {
+        const error = new Error('smtp down')
+        error.code = 'ECONNECTION'
+        error.responseCode = 421
+        error.command = 'CONN'
+        throw error
+      },
+    })
+    assert.equal(down.status, 502)
+    assert.equal(down.body.ok, false)
+    assert.equal(down.body.error, 'No pudimos guardar tu lugar. Inténtalo de nuevo en un momento o escríbenos por WhatsApp.')
+    assert.equal(
+      logs.lines.some((line) => line.includes('SMTP failed code=ECONNECTION responseCode=421 command=CONN')),
+      true,
+    )
+    assert.equal(logs.lines.some((line) => line.includes(valid.name)), false)
+    assert.equal(logs.lines.some((line) => line.includes(SMTP_ENV.SMTP_PASS)), false)
+  } finally {
+    logs.restore()
+  }
+})
+
+test('returns 502 when SMTP does not accept the contact inbox', async () => {
+  const logs = captureLogs()
+  try {
+    const result = await request(valid, {
+      sendMail: async () => ({
+        accepted: [],
+        rejected: [LEAD_TO_EMAIL],
+        messageId: '<rejected@smtp>',
+      }),
+    })
+    assert.equal(result.status, 502)
+    assert.equal(result.body.ok, false)
+    assert.equal(logs.lines.some((line) => line.includes('SMTP recipient not accepted')), true)
+    assert.equal(logs.lines.some((line) => line.includes(valid.name)), false)
+  } finally {
+    logs.restore()
+  }
+})
+
+test('logs SMTP acceptance without lead personal data', async () => {
+  const logs = captureLogs()
+  try {
+    const result = await request(valid)
+    assert.equal(result.status, 200)
+    assert.equal(
+      logs.lines.some((line) => line.includes('SMTP accepted messageId=<test-message@smtp> accepted=1')),
+      true,
+    )
+    assert.equal(logs.lines.some((line) => line.includes(valid.name)), false)
+    assert.equal(logs.lines.some((line) => line.includes(valid.whatsapp)), false)
+    assert.equal(logs.lines.some((line) => line.includes(valid.businessName)), false)
+    assert.equal(logs.lines.some((line) => line.includes(SMTP_ENV.SMTP_PASS)), false)
+  } finally {
+    logs.restore()
+  }
 })

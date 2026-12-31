@@ -68,7 +68,7 @@ export function originAllowed(origin) {
 
 export function validateLead(input) {
   const data = input && typeof input === 'object' && !Array.isArray(input) ? input : {}
-  if (asText(data.fax_number)) return { ok: true, dropped: true }
+  if (asText(data.nz_hp_check)) return { ok: true, dropped: true }
 
   const fields = {}
   const businessType = asText(data.businessType)

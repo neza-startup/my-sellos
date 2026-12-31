@@ -33,15 +33,15 @@ function PresaleForm() {
     const formData = new FormData(event.currentTarget)
     const payload = {
       ...values,
-      fax_number: String(formData.get('fax_number') || ''),
+      nz_hp_check: String(formData.get('nz_hp_check') || ''),
     }
-    const checked = validateLead(payload)
-    if (checked.dropped) {
-      setStatus('success')
-      setFormError('')
-      queueMicrotask(() => successRef.current?.focus())
-      return
-    }
+    const checked = validateLead({
+      businessType: payload.businessType,
+      businessName: payload.businessName,
+      name: payload.name,
+      whatsapp: payload.whatsapp,
+      city: payload.city,
+    })
     if (!checked.ok) {
       setErrors(checked.fields)
       setFormError(MESSAGES.invalid)
@@ -183,8 +183,19 @@ function PresaleForm() {
               </div>
 
               <div className="hp" aria-hidden="true">
-                <label htmlFor={`${baseId}-fax`}>Fax</label>
-                <input id={`${baseId}-fax`} name="fax_number" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
+                <label htmlFor="nz_hp_check">Leave blank</label>
+                <input
+                  id="nz_hp_check"
+                  name="nz_hp_check"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  data-1p-ignore=""
+                  data-lpignore="true"
+                  data-bwignore="true"
+                  aria-hidden="true"
+                  defaultValue=""
+                />
               </div>
 
               {formError ? (
