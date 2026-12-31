@@ -222,6 +222,7 @@ function App() {
             <div className="section-head">
               <p className="section-pill"><GoldStar size={14} />Cómo funciona</p>
               <h2>Tres pasos y listo.</h2>
+              <p className="section-sub">Escanean el QR, juntan sellos y ganan su premio en tu tarjeta personalizada.</p>
             </div>
             <ol className="steps">
               {STEPS.map((step, index) => (
@@ -240,6 +241,7 @@ function App() {
             <div className="section-head">
               <p className="section-pill"><GoldStar size={14} />Beneficios</p>
               <h2>Más visitas, menos papel.</h2>
+              <p className="section-sub">Premia a quienes regresan con una tarjeta personalizada en su celular.</p>
             </div>
             <ul className="benefits">
               {BENEFITS.map((benefit) => (
@@ -258,6 +260,7 @@ function App() {
             <div className="section-head">
               <p className="section-pill"><GoldStar size={14} />Ejemplos</p>
               <h2>Una tarjeta para cada negocio.</h2>
+              <p className="section-sub">Tarjetas personalizadas con los colores, el logo y la recompensa de tu negocio.</p>
             </div>
             <ul className="examples">
               {EXAMPLES.map((card) => (
