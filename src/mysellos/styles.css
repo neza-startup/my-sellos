@@ -943,6 +943,20 @@ svg {
   margin-bottom: 22px;
 }
 
+#como-funciona .section-head,
+#beneficios .section-head,
+#ejemplos .section-head {
+  margin-bottom: 32px;
+}
+
+#como-funciona .section-head .section-sub,
+#beneficios .section-head .section-sub,
+#ejemplos .section-head .section-sub {
+  width: 100%;
+  text-align: left;
+  line-height: 27px;
+}
+
 .section-pill {
   display: inline-flex;
   align-items: center;
