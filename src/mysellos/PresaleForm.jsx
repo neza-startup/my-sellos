@@ -83,7 +83,7 @@ function PresaleForm() {
             Preventa
           </p>
           <h2>Aparta tu tarjeta en preventa.</h2>
-          <p className="section-sub">Déjanos tus datos y te escribimos por WhatsApp para armar tu tarjeta personalizada. La consulta es gratis.</p>
+          <p className="section-sub">Déjanos tus datos y te escribimos por WhatsApp para hacer tu tarjeta personalizada. La consulta es gratis.</p>
         </div>
 
         <div className="form-card">
@@ -91,7 +91,7 @@ function PresaleForm() {
             <div className="success" role="status">
               <Icon name="check" size={36} />
               <h3 tabIndex={-1} ref={successRef}>Listo. Apartamos tu lugar.</h3>
-              <p>Te escribimos por WhatsApp para armar tu tarjeta personalizada. Sin compromiso.</p>
+              <p>Te escribimos por WhatsApp para hacer tu tarjeta personalizada. Sin compromiso.</p>
             </div>
           ) : (
             <form id="preventa-form" noValidate onSubmit={onSubmit}>
