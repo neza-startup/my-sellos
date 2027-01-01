@@ -209,15 +209,18 @@ function App() {
               <ul className="hero-points">
                 <li>
                   <HeroPointIcon name="phone" />
-                  <span>Sin app<br />que descargar</span>
+                  <span className="hero-point-stack">Sin app<br />que descargar</span>
+                  <span className="hero-point-inline">Sin app que descargar</span>
                 </li>
                 <li>
                   <HeroPointIcon name="wallet" />
-                  <span>Apple Wallet<br />y Google Wallet</span>
+                  <span className="hero-point-stack">Apple Wallet<br />y Google Wallet</span>
+                  <span className="hero-point-inline">Apple Wallet y Google Wallet</span>
                 </li>
                 <li>
                   <HeroPointIcon name="palette" />
-                  <span>Tarjetas<br />personalizadas</span>
+                  <span className="hero-point-stack">Tarjetas<br />personalizadas</span>
+                  <span className="hero-point-inline">Tarjetas personalizadas</span>
                 </li>
               </ul>
               <div className="hero-actions">
