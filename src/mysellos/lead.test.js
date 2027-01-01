@@ -14,7 +14,6 @@ const valid = {
   businessName: 'Taquería El Güero',
   name: 'Ana López',
   whatsapp: '777 123 4567',
-  city: 'Cuernavaca',
 }
 
 const SMTP_ENV = {
@@ -53,10 +52,10 @@ test('rejects non-POST and bad content type without sending email', async () => 
 })
 
 test('validates required fields and the phone number', async () => {
-  const missing = await request({ ...valid, name: ' ', city: '' })
+  const missing = await request({ ...valid, name: ' ' })
   assert.equal(missing.status, 400)
   assert.equal(missing.body.fields.name, 'Escribe tu nombre.')
-  assert.equal(missing.body.fields.city, 'Escribe tu ciudad.')
+  assert.equal(missing.body.fields.city, undefined)
 
   const phone = await request({ ...valid, whatsapp: '123' })
   assert.equal(phone.status, 400)
@@ -142,7 +141,7 @@ test('sends a Spanish email with escaped HTML and a WhatsApp link', async () => 
   assert.match(sent[0].text, /Nombre del negocio: Taquería & Café/)
   assert.match(sent[0].text, /Nombre: Ana López/)
   assert.match(sent[0].text, /WhatsApp: \+527771234567 \(https:\/\/wa\.me\/527771234567\)/)
-  assert.match(sent[0].text, /Ciudad: Cuernavaca/)
+  assert.doesNotMatch(sent[0].text, /Ciudad:/)
   assert.match(sent[0].text, /Correo electrónico: ana@example.com/)
   assert.match(sent[0].text, /Mensaje: —/)
   assert.match(sent[0].text, /Origen: mySellos landing/)
@@ -158,7 +157,6 @@ test('escapes HTML in the email body', () => {
     businessName: 'Café <Central>',
     businessType: 'Cafetería',
     whatsapp: '+527771234567',
-    city: 'Cuernavaca',
     email: 'ana@example.com',
     source: LEAD_SOURCE,
     stage: LEAD_STAGE,
@@ -180,6 +178,31 @@ test('omits reply-to and email line when the lead has no email', async () => {
   assert.equal(sent[0].replyTo, undefined)
   assert.doesNotMatch(sent[0].text, /Correo electrónico:/)
   assert.doesNotMatch(sent[0].html, /Correo electrónico:/)
+  assert.doesNotMatch(sent[0].text, /Ciudad:/)
+  assert.doesNotMatch(sent[0].html, /Ciudad:/)
+})
+
+test('accepts a submission without city and still includes city when it is present', async () => {
+  const withoutCity = await request(valid)
+  assert.equal(withoutCity.status, 200)
+  assert.equal(withoutCity.body.ok, true)
+
+  const invalidCity = await request({ ...valid, city: '1' })
+  assert.equal(invalidCity.status, 400)
+  assert.equal(invalidCity.body.fields.city, 'Escribe tu ciudad.')
+
+  const sent = []
+  const withCity = await request(
+    { ...valid, city: 'Cuernavaca' },
+    {
+      sendMail: async (mail) => {
+        sent.push(mail)
+      },
+    },
+  )
+  assert.equal(withCity.status, 200)
+  assert.match(sent[0].text, /Ciudad: Cuernavaca/)
+  assert.match(sent[0].html, /Ciudad: <b>Cuernavaca<\/b>/)
 })
 
 test('formats the submitted time in America/Mexico_City', () => {
@@ -243,7 +266,7 @@ test('forwards the lead to the webhook after email succeeds', async () => {
     assert.equal(received[0].businessName, 'Taquería El Güero')
     assert.equal(received[0].businessType, 'Taquería')
     assert.equal(received[0].whatsapp, '+527771234567')
-    assert.equal(received[0].city, 'Cuernavaca')
+    assert.equal(received[0].city, undefined)
     assert.equal(received[0].email, 'ana@example.com')
     assert.equal(received[0].source, LEAD_SOURCE)
     assert.equal(received[0].stage, LEAD_STAGE)

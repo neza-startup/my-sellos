@@ -7,7 +7,6 @@ const EMPTY = {
   businessName: '',
   name: '',
   whatsapp: '',
-  city: '',
   message: '',
 }
 
@@ -165,21 +164,6 @@ function PresaleForm() {
                     aria-describedby={errors.whatsapp ? `${baseId}-whatsapp-error` : undefined}
                   />
                   {errors.whatsapp ? <p id={`${baseId}-whatsapp-error`} className="field-error">{errors.whatsapp}</p> : null}
-                </div>
-                <div className="field">
-                  <label htmlFor={`${baseId}-ciudad`}>Ciudad</label>
-                  <input
-                    id={`${baseId}-ciudad`}
-                    name="city"
-                    value={values.city}
-                    onChange={onChange}
-                    placeholder="Cuernavaca"
-                    autoComplete="address-level2"
-                    maxLength={60}
-                    aria-invalid={errors.city ? 'true' : 'false'}
-                    aria-describedby={errors.city ? `${baseId}-ciudad-error` : undefined}
-                  />
-                  {errors.city ? <p id={`${baseId}-ciudad-error`} className="field-error">{errors.city}</p> : null}
                 </div>
                 <div className="field">
                   <label htmlFor={`${baseId}-mensaje`}>Mensaje (opcional)</label>

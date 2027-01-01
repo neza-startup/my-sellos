@@ -95,7 +95,7 @@ export function validateLead(input) {
   if (!BUSINESS.test(businessName)) fields.businessName = 'Escribe el nombre de tu negocio.'
   if (!NAME.test(name)) fields.name = 'Escribe tu nombre.'
   if (!whatsapp) fields.whatsapp = 'Escribe un teléfono de 10 dígitos.'
-  if (!CITY.test(city)) fields.city = 'Escribe tu ciudad.'
+  if (city && !CITY.test(city)) fields.city = 'Escribe tu ciudad.'
   if (email && (email.length > 120 || !EMAIL.test(email))) fields.email = 'Escribe un correo válido.'
   if (message.length > MESSAGE_MAX_LENGTH) fields.message = 'El mensaje es demasiado largo.'
 
@@ -106,12 +106,12 @@ export function validateLead(input) {
     businessName,
     businessType,
     whatsapp,
-    city,
     message,
     source: LEAD_SOURCE,
     stage: LEAD_STAGE,
     submittedAt: new Date().toISOString(),
   }
+  if (city) lead.city = city
   if (email) lead.email = email
   return { ok: true, lead }
 }

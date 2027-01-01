@@ -71,8 +71,8 @@ export function leadEmail(lead) {
     `Nombre del negocio: ${lead.businessName}`,
     `Nombre: ${lead.name}`,
     `WhatsApp: ${lead.whatsapp}${waLink ? ` (${waLink})` : ''}`,
-    `Ciudad: ${lead.city}`,
   ]
+  if (lead.city) textLines.push(`Ciudad: ${lead.city}`)
   if (emailLine) textLines.push(`Correo electrónico: ${emailLine}`)
   textLines.push(
     `Mensaje: ${message}`,
@@ -89,8 +89,8 @@ export function leadEmail(lead) {
     waLink
       ? `<p>WhatsApp: <b><a href="${escapeHtml(waLink)}">${escapeHtml(lead.whatsapp)}</a></b></p>`
       : `<p>WhatsApp: <b>${escapeHtml(lead.whatsapp)}</b></p>`,
-    `<p>Ciudad: <b>${escapeHtml(lead.city)}</b></p>`,
   ]
+  if (lead.city) htmlParts.push(`<p>Ciudad: <b>${escapeHtml(lead.city)}</b></p>`)
   if (emailLine) htmlParts.push(`<p>Correo electrónico: <b>${escapeHtml(emailLine)}</b></p>`)
   htmlParts.push(
     '<p>Mensaje:</p>',
