@@ -62,6 +62,7 @@ export function leadEmail(lead) {
   const submitted = formatSubmittedAt(lead.submittedAt)
   const waLink = whatsappLink(lead.whatsapp)
   const emailLine = lead.email ? lead.email : ''
+  const message = lead.message || '—'
 
   const textLines = [
     'Nuevo lead mySellos (Preventa)',
@@ -74,6 +75,7 @@ export function leadEmail(lead) {
   ]
   if (emailLine) textLines.push(`Correo electrónico: ${emailLine}`)
   textLines.push(
+    `Mensaje: ${message}`,
     `Origen: ${lead.source}`,
     `Etapa: ${lead.stage}`,
     `Enviado: ${submitted}`,
@@ -91,6 +93,8 @@ export function leadEmail(lead) {
   ]
   if (emailLine) htmlParts.push(`<p>Correo electrónico: <b>${escapeHtml(emailLine)}</b></p>`)
   htmlParts.push(
+    '<p>Mensaje:</p>',
+    `<p>${escapeHtml(message).replaceAll('\n', '<br/>')}</p>`,
     `<p>Origen: <b>${escapeHtml(lead.source)}</b></p>`,
     `<p>Etapa: <b>${escapeHtml(lead.stage)}</b></p>`,
     `<p>Enviado: <b>${escapeHtml(submitted)}</b></p>`,

@@ -1,5 +1,5 @@
 import { useId, useRef, useState } from 'react'
-import { ChipIcon, GoldStar, Icon } from './icons.jsx'
+import { ChipIcon, GoldStar, Icon, PaperPlaneIcon } from './icons.jsx'
 import { BUSINESS_TYPES, MESSAGES, validateLead } from './lead.js'
 
 const EMPTY = {
@@ -8,6 +8,7 @@ const EMPTY = {
   name: '',
   whatsapp: '',
   city: '',
+  message: '',
 }
 
 export const WHATSAPP_URL = `https://wa.me/527774447232?text=${encodeURIComponent('Hola, quiero apartar mi tarjeta mySellos en preventa.')}`
@@ -120,21 +121,6 @@ function PresaleForm() {
 
               <div className="fields">
                 <div className="field">
-                  <label htmlFor={`${baseId}-negocio`}>Nombre de tu negocio</label>
-                  <input
-                    id={`${baseId}-negocio`}
-                    name="businessName"
-                    value={values.businessName}
-                    onChange={onChange}
-                    placeholder="Taquería El Güero"
-                    autoComplete="organization"
-                    maxLength={100}
-                    aria-invalid={errors.businessName ? 'true' : 'false'}
-                    aria-describedby={errors.businessName ? `${baseId}-negocio-error` : undefined}
-                  />
-                  {errors.businessName ? <p id={`${baseId}-negocio-error`} className="field-error">{errors.businessName}</p> : null}
-                </div>
-                <div className="field">
                   <label htmlFor={`${baseId}-nombre`}>Tu nombre</label>
                   <input
                     id={`${baseId}-nombre`}
@@ -148,6 +134,21 @@ function PresaleForm() {
                     aria-describedby={errors.name ? `${baseId}-nombre-error` : undefined}
                   />
                   {errors.name ? <p id={`${baseId}-nombre-error`} className="field-error">{errors.name}</p> : null}
+                </div>
+                <div className="field">
+                  <label htmlFor={`${baseId}-negocio`}>Nombre de tu negocio</label>
+                  <input
+                    id={`${baseId}-negocio`}
+                    name="businessName"
+                    value={values.businessName}
+                    onChange={onChange}
+                    placeholder="Taquería El Güero"
+                    autoComplete="organization"
+                    maxLength={100}
+                    aria-invalid={errors.businessName ? 'true' : 'false'}
+                    aria-describedby={errors.businessName ? `${baseId}-negocio-error` : undefined}
+                  />
+                  {errors.businessName ? <p id={`${baseId}-negocio-error`} className="field-error">{errors.businessName}</p> : null}
                 </div>
                 <div className="field">
                   <label htmlFor={`${baseId}-whatsapp`}>Teléfono</label>
@@ -180,6 +181,21 @@ function PresaleForm() {
                   />
                   {errors.city ? <p id={`${baseId}-ciudad-error`} className="field-error">{errors.city}</p> : null}
                 </div>
+                <div className="field">
+                  <label htmlFor={`${baseId}-mensaje`}>Mensaje (opcional)</label>
+                  <textarea
+                    id={`${baseId}-mensaje`}
+                    name="message"
+                    value={values.message}
+                    onChange={onChange}
+                    placeholder="Cuéntanos un poco sobre tu negocio o la recompensa que te gustaría…"
+                    rows={3}
+                    maxLength={1000}
+                    aria-invalid={errors.message ? 'true' : 'false'}
+                    aria-describedby={errors.message ? `${baseId}-mensaje-error` : undefined}
+                  />
+                  {errors.message ? <p id={`${baseId}-mensaje-error`} className="field-error">{errors.message}</p> : null}
+                </div>
               </div>
 
               <div className="hp" aria-hidden="true">
@@ -195,10 +211,11 @@ function PresaleForm() {
               ) : null}
 
               <div className="form-footer">
-                <p>Sin compromiso, te respondemos en menos de 24 horas</p>
                 <button type="submit" className="btn btn-primary" disabled={status === 'sending'} aria-busy={status === 'sending'}>
                   {status === 'sending' ? 'Enviando…' : 'Apartar mi lugar'}
+                  <PaperPlaneIcon />
                 </button>
+                <p>Sin compromiso, te respondemos en menos de 24 horas</p>
               </div>
             </form>
           )}
