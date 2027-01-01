@@ -227,7 +227,6 @@ function App() {
                 <a className="btn btn-primary" href="#preventa">Quiero mi tarjeta</a>
                 <a className="btn btn-ghost" href="#como-funciona">Ver cómo funciona<HeroCtaArrow /></a>
               </div>
-              <p className="fine">Sin app que descargar • Compatible con Apple Wallet y Google Wallet • Precio regular $229 MXN/mes</p>
             </div>
             <PhoneMockup />
           </div>
