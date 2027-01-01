@@ -11,6 +11,7 @@ import {
   faMobileScreenButton,
   faMugHot,
   faPalette,
+  faPaperPlane,
   faScissors,
   faStore,
   faTag,
@@ -91,6 +92,10 @@ export function HeroCtaArrow() {
       />
     </svg>
   )
+}
+
+export function PaperPlaneIcon({ className = 'presale-submit-icon' }) {
+  return <FontAwesomeIcon icon={faPaperPlane} className={className} aria-hidden="true" />
 }
 
 export function WhatsAppIcon() {

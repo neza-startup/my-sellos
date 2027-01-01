@@ -38,6 +38,18 @@ function asText(value) {
   return cleaned.replace(/\s+/g, ' ').trim()
 }
 
+export const MESSAGE_MAX_LENGTH = 1000
+
+function asMessage(value) {
+  if (typeof value !== 'string') return ''
+  let cleaned = ''
+  for (const char of value) {
+    const code = char.charCodeAt(0)
+    if (char === '\n' || char === '\r' || (code > 31 && code !== 127)) cleaned += char
+  }
+  return cleaned.replace(/\r\n/g, '\n').replace(/\r/g, '\n').trim()
+}
+
 export function normalizePhone(value) {
   const digits = asText(String(value ?? '')).replace(/\D/g, '')
   if (digits.length === 10) return `+52${digits}`
@@ -77,13 +89,15 @@ export function validateLead(input) {
   const city = asText(data.city)
   const whatsapp = normalizePhone(data.whatsapp)
   const email = asText(data.email).toLowerCase()
+  const message = asMessage(data.message)
 
   if (!BUSINESS_TYPES.includes(businessType)) fields.businessType = 'Elige el tipo de negocio.'
   if (!BUSINESS.test(businessName)) fields.businessName = 'Escribe el nombre de tu negocio.'
   if (!NAME.test(name)) fields.name = 'Escribe tu nombre.'
   if (!whatsapp) fields.whatsapp = 'Escribe un teléfono de 10 dígitos.'
-  if (!CITY.test(city)) fields.city = 'Escribe tu ciudad.'
+  if (city && !CITY.test(city)) fields.city = 'Escribe tu ciudad.'
   if (email && (email.length > 120 || !EMAIL.test(email))) fields.email = 'Escribe un correo válido.'
+  if (message.length > MESSAGE_MAX_LENGTH) fields.message = 'El mensaje es demasiado largo.'
 
   if (Object.keys(fields).length > 0) return { ok: false, fields }
 
@@ -92,11 +106,12 @@ export function validateLead(input) {
     businessName,
     businessType,
     whatsapp,
-    city,
+    message,
     source: LEAD_SOURCE,
     stage: LEAD_STAGE,
     submittedAt: new Date().toISOString(),
   }
+  if (city) lead.city = city
   if (email) lead.email = email
   return { ok: true, lead }
 }
