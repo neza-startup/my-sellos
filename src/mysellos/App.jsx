@@ -225,7 +225,7 @@ function App() {
               </ul>
               <div className="hero-actions">
                 <a className="btn btn-primary" href="#preventa">Quiero mi tarjeta</a>
-                <a className="btn btn-ghost" href="#como-funciona">Ver cómo funciona<HeroCtaArrow /></a>
+                <a className="btn btn-ghost" href="#como-funciona">Ver cómo funciona<HeroCtaArrow /><DemoArrowIcon className="hero-demo-arrow" /></a>
               </div>
             </div>
             <PhoneMockup />

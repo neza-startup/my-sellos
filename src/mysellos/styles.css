@@ -432,7 +432,8 @@ svg {
 .hero-mobile-copy,
 .hero-points,
 .hero-cta-arrow,
-.hero-point-inline {
+.hero-point-inline,
+.hero-demo-arrow {
   display: none;
 }
 
@@ -1915,6 +1916,18 @@ legend {
     font-size: 64px;
   }
 
+  .hero-actions .btn-ghost {
+    gap: 6px;
+  }
+
+  .hero-demo-arrow,
+  .hero-actions .btn-ghost .svg-inline--fa {
+    display: block;
+    width: 12px;
+    height: 12px;
+    flex: none;
+  }
+
   .hero-points {
     display: flex;
     flex-direction: row;
@@ -2527,6 +2540,10 @@ legend {
     width: 16px;
     height: 12px;
     flex: none;
+  }
+
+  .hero-demo-arrow {
+    display: none;
   }
 
   .nav-blur {
