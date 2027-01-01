@@ -8,12 +8,15 @@ import {
   faBellConcierge,
   faBreadSlice,
   faChevronRight,
+  faMobileScreenButton,
   faMugHot,
+  faPalette,
   faScissors,
   faStore,
   faTag,
   faUserCheck,
   faUtensils,
+  faWallet,
   faWandMagicSparkles,
   faXmark,
 } from '@fortawesome/free-solid-svg-icons'
@@ -51,6 +54,16 @@ export function ChipIcon({ name }) {
 
 export function BenefitIcon({ name }) {
   return <FontAwesomeIcon icon={BENEFIT_ICONS[name]} className="benefit-fa" aria-hidden="true" />
+}
+
+const HERO_POINT_ICONS = {
+  phone: faMobileScreenButton,
+  wallet: faWallet,
+  palette: faPalette,
+}
+
+export function HeroPointIcon({ name }) {
+  return <FontAwesomeIcon icon={HERO_POINT_ICONS[name]} className="hero-point-icon" aria-hidden="true" />
 }
 
 export function MenuToggleIcon({ open }) {

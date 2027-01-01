@@ -6,7 +6,7 @@ import DemoModal from './DemoModal.jsx'
 import DemoSection from './DemoSection.jsx'
 import FaqSection from './FaqSection.jsx'
 import Footer from './Footer.jsx'
-import { BenefitIcon, DemoArrowIcon, GoldStar, MenuToggleIcon, NavChevronIcon } from './icons.jsx'
+import { BenefitIcon, DemoArrowIcon, GoldStar, HeroPointIcon, MenuToggleIcon, NavChevronIcon } from './icons.jsx'
 import Marquee from './Marquee.jsx'
 import PhoneMockup from './PhoneMockup.jsx'
 import PresaleForm, { WHATSAPP_URL } from './PresaleForm.jsx'
@@ -202,12 +202,27 @@ function App() {
           <div className="wrap hero-grid">
             <div className="hero-copy">
               <p className="hero-kicker">Tarjetas de lealtad digitales</p>
-              <h1>Haz que tus clientes regresen.</h1>
+              <h1>Haz que tus <br className="hero-break" />clientes regresen.</h1>
               <p className="lede">Para cafeterías, taquerías, panaderías, barberías, restaurantes y negocios locales.</p>
               <p className="hero-body">Olvídate de las tarjetas de papel que se pierden. Tus clientes juntan sellos desde su celular y tú ves quién regresa y cuándo. Todo personalizado con tu marca.</p>
+              <p className="hero-mobile-copy">Para cafeterías, taquerías, barberías<br />y negocios locales. Tus clientes juntan sellos<br />desde su celular y tú ves quién regresa.<br />Todo personalizado con tu marca.</p>
+              <ul className="hero-points">
+                <li>
+                  <HeroPointIcon name="phone" />
+                  <span>Sin app<br />que descargar</span>
+                </li>
+                <li>
+                  <HeroPointIcon name="wallet" />
+                  <span>Apple Wallet<br />y Google Wallet</span>
+                </li>
+                <li>
+                  <HeroPointIcon name="palette" />
+                  <span>Tarjetas<br />personalizadas</span>
+                </li>
+              </ul>
               <div className="hero-actions">
                 <a className="btn btn-primary" href="#preventa">Quiero mi tarjeta</a>
-                <a className="btn btn-ghost" href="#como-funciona">Ver cómo funciona</a>
+                <a className="btn btn-ghost" href="#como-funciona">Ver cómo funciona<span className="hero-cta-arrow" aria-hidden="true"> →</span></a>
               </div>
               <p className="fine">Sin app que descargar • Compatible con Apple Wallet y Google Wallet • Precio regular $229 MXN/mes</p>
             </div>
