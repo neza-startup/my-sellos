@@ -6,7 +6,7 @@ import DemoModal from './DemoModal.jsx'
 import DemoSection from './DemoSection.jsx'
 import FaqSection from './FaqSection.jsx'
 import Footer from './Footer.jsx'
-import { BenefitIcon, DemoArrowIcon, GoldStar, HeroPointIcon, MenuToggleIcon, NavChevronIcon } from './icons.jsx'
+import { BenefitIcon, DemoArrowIcon, GoldStar, HeroCtaArrow, HeroPointIcon, MenuToggleIcon, NavChevronIcon } from './icons.jsx'
 import Marquee from './Marquee.jsx'
 import PhoneMockup from './PhoneMockup.jsx'
 import PresaleForm, { WHATSAPP_URL } from './PresaleForm.jsx'
@@ -222,7 +222,7 @@ function App() {
               </ul>
               <div className="hero-actions">
                 <a className="btn btn-primary" href="#preventa">Quiero mi tarjeta</a>
-                <a className="btn btn-ghost" href="#como-funciona">Ver cómo funciona<span className="hero-cta-arrow" aria-hidden="true"> →</span></a>
+                <a className="btn btn-ghost" href="#como-funciona">Ver cómo funciona<HeroCtaArrow /></a>
               </div>
               <p className="fine">Sin app que descargar • Compatible con Apple Wallet y Google Wallet • Precio regular $229 MXN/mes</p>
             </div>

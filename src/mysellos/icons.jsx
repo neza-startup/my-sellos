@@ -78,6 +78,21 @@ export function DemoArrowIcon({ className = 'btn-nav-demo-arrow' }) {
   return <FontAwesomeIcon icon={faArrowRight} className={className} aria-hidden="true" />
 }
 
+export function HeroCtaArrow() {
+  return (
+    <svg className="hero-cta-arrow" viewBox="0 0 16 12" width="16" height="12" aria-hidden="true">
+      <path
+        d="M1.1 6h12.4M9.2 2.1 14.3 6 9.2 9.9"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.45"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
 export function WhatsAppIcon() {
   return <FontAwesomeIcon icon={faWhatsapp} className="wa-float-icon" aria-hidden="true" />
 }

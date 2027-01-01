@@ -2463,8 +2463,15 @@ legend {
     font-weight: 600;
   }
 
+  .hero-actions .btn-ghost {
+    gap: 8px;
+  }
+
   .hero-cta-arrow {
-    display: inline;
+    display: block;
+    width: 16px;
+    height: 12px;
+    flex: none;
   }
 
   .nav-blur {
