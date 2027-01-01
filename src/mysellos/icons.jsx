@@ -8,12 +8,16 @@ import {
   faBellConcierge,
   faBreadSlice,
   faChevronRight,
+  faMobileScreenButton,
   faMugHot,
+  faPalette,
+  faPaperPlane,
   faScissors,
   faStore,
   faTag,
   faUserCheck,
   faUtensils,
+  faWallet,
   faWandMagicSparkles,
   faXmark,
 } from '@fortawesome/free-solid-svg-icons'
@@ -53,6 +57,16 @@ export function BenefitIcon({ name }) {
   return <FontAwesomeIcon icon={BENEFIT_ICONS[name]} className="benefit-fa" aria-hidden="true" />
 }
 
+const HERO_POINT_ICONS = {
+  phone: faMobileScreenButton,
+  wallet: faWallet,
+  palette: faPalette,
+}
+
+export function HeroPointIcon({ name }) {
+  return <FontAwesomeIcon icon={HERO_POINT_ICONS[name]} className="hero-point-icon" aria-hidden="true" />
+}
+
 export function MenuToggleIcon({ open }) {
   return <FontAwesomeIcon icon={open ? faXmark : faBars} className="menu-fa" aria-hidden="true" />
 }
@@ -63,6 +77,25 @@ export function NavChevronIcon() {
 
 export function DemoArrowIcon({ className = 'btn-nav-demo-arrow' }) {
   return <FontAwesomeIcon icon={faArrowRight} className={className} aria-hidden="true" />
+}
+
+export function HeroCtaArrow() {
+  return (
+    <svg className="hero-cta-arrow" viewBox="0 0 16 12" width="16" height="12" aria-hidden="true">
+      <path
+        d="M1.1 6h12.4M9.2 2.1 14.3 6 9.2 9.9"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.45"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
+export function PaperPlaneIcon({ className = 'presale-submit-icon' }) {
+  return <FontAwesomeIcon icon={faPaperPlane} className={className} aria-hidden="true" />
 }
 
 export function WhatsAppIcon() {
