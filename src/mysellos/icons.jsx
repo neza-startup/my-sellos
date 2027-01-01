@@ -9,6 +9,7 @@ import {
   faBreadSlice,
   faChevronRight,
   faMugHot,
+  faPaperPlane,
   faScissors,
   faStore,
   faTag,
@@ -63,6 +64,10 @@ export function NavChevronIcon() {
 
 export function DemoArrowIcon({ className = 'btn-nav-demo-arrow' }) {
   return <FontAwesomeIcon icon={faArrowRight} className={className} aria-hidden="true" />
+}
+
+export function PaperPlaneIcon({ className = 'presale-submit-icon' }) {
+  return <FontAwesomeIcon icon={faPaperPlane} className={className} aria-hidden="true" />
 }
 
 export function WhatsAppIcon() {

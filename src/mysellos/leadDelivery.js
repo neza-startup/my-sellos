@@ -62,6 +62,7 @@ export function leadEmail(lead) {
   const submitted = formatSubmittedAt(lead.submittedAt)
   const waLink = whatsappLink(lead.whatsapp)
   const emailLine = lead.email ? lead.email : ''
+  const message = lead.message || '—'
 
   const textLines = [
     'Nuevo lead mySellos (Preventa)',
@@ -70,10 +71,11 @@ export function leadEmail(lead) {
     `Nombre del negocio: ${lead.businessName}`,
     `Nombre: ${lead.name}`,
     `WhatsApp: ${lead.whatsapp}${waLink ? ` (${waLink})` : ''}`,
-    `Ciudad: ${lead.city}`,
   ]
+  if (lead.city) textLines.push(`Ciudad: ${lead.city}`)
   if (emailLine) textLines.push(`Correo electrónico: ${emailLine}`)
   textLines.push(
+    `Mensaje: ${message}`,
     `Origen: ${lead.source}`,
     `Etapa: ${lead.stage}`,
     `Enviado: ${submitted}`,
@@ -87,10 +89,12 @@ export function leadEmail(lead) {
     waLink
       ? `<p>WhatsApp: <b><a href="${escapeHtml(waLink)}">${escapeHtml(lead.whatsapp)}</a></b></p>`
       : `<p>WhatsApp: <b>${escapeHtml(lead.whatsapp)}</b></p>`,
-    `<p>Ciudad: <b>${escapeHtml(lead.city)}</b></p>`,
   ]
+  if (lead.city) htmlParts.push(`<p>Ciudad: <b>${escapeHtml(lead.city)}</b></p>`)
   if (emailLine) htmlParts.push(`<p>Correo electrónico: <b>${escapeHtml(emailLine)}</b></p>`)
   htmlParts.push(
+    '<p>Mensaje:</p>',
+    `<p>${escapeHtml(message).replaceAll('\n', '<br/>')}</p>`,
     `<p>Origen: <b>${escapeHtml(lead.source)}</b></p>`,
     `<p>Etapa: <b>${escapeHtml(lead.stage)}</b></p>`,
     `<p>Enviado: <b>${escapeHtml(submitted)}</b></p>`,
